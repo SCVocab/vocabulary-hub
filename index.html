@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#12314d">
+  <meta name="description" content="Practice Tier 2 and Tier 3 vocabulary by subject and year group. Free to access, no login needed.">
+  <title>St Crispin’s Vocabulary Hub | Learn and practise</title>
+  <style>
+    :root { --ink:#173147; --muted:#60768a; --navy:#12314d; --blue:#1572a4; --sky:#e5f4fa; --paper:#f7f9fc; --white:#fff; --border:#d9e4eb; --focus:#176dae; --success:#127856; --danger:#ba3d47; --gold:#c28b20; --purple:#7844c2; --shadow:0 12px 33px rgba(16,46,71,.07); }
+    *,*::before,*::after{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--paper);font-family:'Segoe UI',Aptos,Arial,sans-serif;color:var(--ink);line-height:1.5;font-size:16px}
+    button,select{font:inherit}
+    button{cursor:pointer}
+    button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+    button:disabled{cursor:default}
+    .wrap{max-width:1220px;margin:auto;padding:0 25px}
+    .topbar{background:var(--navy);color:white}
+    .topbar-inner{display:flex;align-items:center;justify-content:space-between;min-height:76px;gap:15px}
+    .brand{display:flex;align-items:center;gap:13px;font-size:19px;font-weight:800;letter-spacing:-.04em}
+    .brand-mark{width:43px;height:43px;border-radius:13px;background:#f8d16b;color:#12314d;display:grid;place-items:center;font-size:26px;font-weight:900}
+    .toplink{font-size:12px;font-weight:800;letter-spacing:.11em;text-transform:uppercase;color:#cbdfeb;background:#28516d;padding:8px 12px;border-radius:99px}
+    .hero{padding:51px 0 31px;display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:20px;align-items:center}
+    .eyebrow{font-size:12px;letter-spacing:.15em;text-transform:uppercase;font-weight:800;color:#26739b;margin:0 0 9px}
+    h1{font-size:clamp(34px,4vw,54px);line-height:1.08;letter-spacing:-.055em;margin:0 0 14px;color:var(--navy);font-weight:850}
+    .lead{font-size:18px;color:#4b6476;max-width:700px;margin:0}
+    .hero-visual{height:147px;position:relative;isolation:isolate;display:grid;place-items:center}
+    .hero-visual::before{content:'';width:145px;height:145px;border-radius:40px;background:#def0f6;position:absolute;transform:rotate(-15deg);z-index:-1}
+    .tile{position:absolute;background:white;border:2px solid #cbdde8;box-shadow:0 8px 17px #16465a19;border-radius:16px;font-size:22px;font-weight:850;color:var(--navy);height:72px;width:78px;display:grid;place-items:center}
+    .tile.one{transform:translate(-52px,-19px) rotate(-12deg)}.tile.two{transform:translate(50px,12px) rotate(11deg);background:#f7d77c}.tile.three{transform:translate(-4px,45px) rotate(-4deg);width:65px;height:57px;font-size:21px;background:#d7f5e8}
+    .filter-panel{background:var(--white);border:1px solid var(--border);box-shadow:var(--shadow);border-radius:20px;padding:21px 23px 19px;margin:5px 0 28px}
+    .section-kicker{font-size:12px;font-weight:850;letter-spacing:.12em;text-transform:uppercase;color:var(--blue);margin:0 0 12px}
+    .filters{display:grid;grid-template-columns:155px 110px minmax(185px,1fr) minmax(225px,.95fr);gap:17px;align-items:end}
+    label.field-label{display:block;font-weight:750;font-size:13px;margin:0 0 7px;color:#3b5369}
+    select{background:white;border:1px solid #adbfcd;border-radius:11px;padding:12px 14px;height:49px;width:100%;color:var(--ink);font-weight:650}
+    .tier-switch{display:grid;grid-template-columns:1fr 1fr;background:#eff4f8;border-radius:12px;padding:4px;min-height:49px;gap:3px}
+    .tier-switch button{border:0;border-radius:9px;background:transparent;color:#58718a;font-weight:800;padding:8px 12px}
+    .tier-switch button[aria-pressed="true"]{background:#fff;color:#145d87;box-shadow:0 2px 8px #12314d1a}
+    .selection-summary{display:flex;flex-wrap:wrap;align-items:center;gap:9px;margin-top:16px;font-size:13px;color:#64798a}
+    .pill{border:1px solid #dce7eb;background:#f7fbfd;padding:5px 10px;border-radius:90px;font-weight:650;color:#365b76}
+    .section-title{margin:0 0 13px;font-size:22px;letter-spacing:-.035em;color:var(--navy)}
+    .mode-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-bottom:25px}
+    .mode-card{text-align:left;border:1px solid var(--border);border-radius:18px;padding:20px 22px;background:#fff;box-shadow:0 5px 18px #1d4c6420;transition:border-color .15s,transform .15s,box-shadow .15s;display:flex;gap:17px;align-items:center}
+    .mode-card:hover{transform:translateY(-1px);border-color:#73b0d3}
+    .mode-card[aria-pressed="true"]{border:2px solid #1572a4;padding:19px 21px;box-shadow:0 8px 25px #1572a421}
+    .mode-icon{width:57px;height:57px;flex:0 0 57px;display:grid;place-items:center;background:#e5f5fb;border-radius:16px;font-size:30px;color:#116a95}
+    .mode-card:nth-child(2) .mode-icon{background:#f0e9fb;color:#764dbe}
+    .mode-heading{font-size:18px;font-weight:850;color:#17344e;margin-bottom:2px}
+    .mode-desc{font-size:14px;color:var(--muted)}
+    .play-area{display:grid;grid-template-columns:minmax(0,1fr) 258px;gap:20px;align-items:start}
+    .activity{background:white;border:1px solid var(--border);border-radius:20px;box-shadow:var(--shadow);padding:25px 26px 26px;min-height:410px}
+    .activity-header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:14px;border-bottom:1px solid #e6eef3}
+    .activity-header h2{font-size:23px;margin:0;letter-spacing:-.03em;color:#16334e}
+    .small-label{font-size:13px;color:#58738a;font-weight:750}
+    .activity-intro{font-size:15px;color:#58718a;margin:16px 0 20px}
+    .matching-board{display:grid;grid-template-columns:1fr 1.25fr;gap:15px;margin:18px 0 0}
+    .column-name{font-size:12px;letter-spacing:.11em;color:#71869a;text-transform:uppercase;font-weight:850;margin:0 0 10px}
+    .pair-column{display:grid;grid-template-rows:repeat(5,minmax(69px,auto));gap:10px;align-items:stretch}
+    .pair{min-height:69px;border:2px solid #dce6ee;border-radius:12px;text-align:left;padding:12px 13px;color:#213f55;background:white;transition:background .15s,border-color .15s,opacity .15s;display:flex;align-items:center;gap:8px;justify-content:space-between;line-height:1.4;font-size:15px}
+    .pair.word{font-size:17px;font-weight:800;background:#f9fbfd}
+    .pair:hover:not(:disabled){border-color:#8ab8d2;background:#f3f9fd}
+    .pair.selected{border-color:#1476ac;background:#e5f4fb}
+    .pair.solved{border-color:#b6e6d3;background:#eaf9f2;color:#1c6b50;opacity:.89}
+    .level-tag{font-size:10px;text-transform:uppercase;font-weight:850;letter-spacing:.03em;color:#6f8090;border-radius:5px;background:#ebf0f4;padding:3px 5px;white-space:nowrap}
+    .pair.solved .level-tag{background:#d4f0e4;color:#176747}
+    .feedback{border-radius:11px;padding:11px 15px;margin-top:19px;font-weight:650;font-size:14px;min-height:44px;background:#f1f6f9;color:#43627a}
+    .feedback.success{background:#e7f7ee;color:#0c704d}.feedback.error{background:#fff1ef;color:#a13a42}
+    .game-actions{display:flex;gap:9px;align-items:center;justify-content:flex-end;margin-top:15px;flex-wrap:wrap}
+    .btn{border:1px solid #b8cbd7;color:#315b74;background:white;padding:10px 16px;border-radius:10px;font-size:14px;font-weight:800;min-height:43px}
+    .btn.primary{border-color:#126b9b;background:#126b9b;color:#fff}
+    .btn:hover{filter:brightness(.96)}
+    .context-top{display:flex;align-items:center;justify-content:space-between;margin-top:22px;gap:12px}
+    .context-word{font-size:clamp(27px,3.5vw,39px);line-height:1.14;letter-spacing:-.05em;font-weight:850;color:#143651;margin:10px 0 5px}
+    .context-question{font-size:16px;font-weight:700;color:#4d667a;margin:0 0 21px}
+    .sentence-options{display:grid;gap:10px}
+    .sentence{display:flex;align-items:flex-start;gap:14px;width:100%;border:2px solid #dce6ee;text-align:left;background:white;border-radius:13px;padding:15px 16px;color:#213e55;font-size:16px;line-height:1.5;min-height:64px}
+    .sentence:hover:not(:disabled){background:#f5fafc;border-color:#8ab8d2}
+    .letter{height:27px;width:27px;flex:0 0 27px;border-radius:8px;display:grid;place-items:center;background:#e9f0f5;font-weight:900;font-size:13px}
+    .sentence.correct{border-color:#42a87e;background:#eaf8f1}.sentence.incorrect{border-color:#d17e85;background:#fff0f0}
+    .sentence.correct .letter{background:#c3eddb;color:#0a6545}
+    .explain{background:#f2f8fa;border-radius:13px;padding:15px;margin-top:17px;color:#315772;font-size:14px}
+    .explain strong{display:block;color:#234d69;margin-bottom:4px}
+    .sidebar{position:sticky;top:20px;display:grid;gap:14px}
+    .stats{background:#fff;border:1px solid var(--border);border-radius:18px;box-shadow:var(--shadow);padding:20px}
+    .stats.trophy-gold{border-color:#e0b85e;background:linear-gradient(160deg,#fffaf0,#fff 65%)}
+    .stats.trophy-purple{border-color:#a78ad4;background:linear-gradient(160deg,#f5efff,#fff 65%)}
+    .stats-header{display:flex;align-items:center;justify-content:space-between;gap:7px}
+    .stats h3{font-size:17px;margin:0;color:#163852;letter-spacing:-.02em}
+    .award{font-size:10px;padding:4px 7px;border-radius:99px;background:#eef3f7;color:#5c7385;text-transform:uppercase;letter-spacing:.05em;font-weight:850}
+    .trophy-gold .award{background:#ffe9a4;color:#7e5309}.trophy-purple .award{background:#e7d9ff;color:#6440a2}
+    .score-total{font-size:49px;font-weight:900;line-height:1;letter-spacing:-.06em;color:#123c5e;margin:20px 0 2px}
+    .score-caption{font-size:12px;color:#61798b;font-weight:700}
+    .scores{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:22px 0 15px}
+    .stat-small{background:#f1f6f9;border-radius:11px;padding:12px}
+    .stat-small strong{display:block;font-size:25px;line-height:1.1;color:#214e6d}
+    .stat-small span{display:block;color:#61798b;font-size:11px;font-weight:700;margin-top:6px}
+    .next-goal{font-size:12px;color:#667b8b;margin:9px 0 5px}
+    .progress{height:10px;border-radius:99px;background:#e6edf2;overflow:hidden}
+    .progress-fill{height:100%;background:#2983a7;width:0%;transition:width .2s}
+    .trophy-gold .progress-fill{background:#d5a436}.trophy-purple .progress-fill{background:#8858ca}
+    .small-reset{border:0;background:none;color:#57768e;font-weight:750;text-decoration:underline;text-underline-offset:2px;font-size:12px;padding:5px 0;margin-top:11px}
+    .tip{border:1px solid #dce8eb;background:#f1f8f8;border-radius:17px;padding:17px 19px}
+    .tip h3{font-size:15px;margin:0 0 7px;color:#245e64}.tip p{font-size:13px;line-height:1.6;color:#54767b;margin:0}
+    .complete{margin:27px 0 12px;text-align:center;display:grid;justify-items:center;gap:8px}
+    .complete-symbol{height:60px;width:60px;border-radius:50%;display:grid;place-items:center;background:#dcf6e9;color:#0b7854;font-size:30px}
+    .complete h3{margin:4px 0 0;font-size:24px}.complete p{max-width:450px;color:#5b7386;margin:0 0 4px}
+    .study-details{border:1px solid var(--border);background:#fff;border-radius:17px;margin:22px 0 0;overflow:hidden}
+    .study-details summary{cursor:pointer;list-style:none;padding:18px 22px;font-size:15px;font-weight:850;display:flex;align-items:center;justify-content:space-between;gap:15px;color:#1b5275}
+    .study-details summary::-webkit-details-marker{display:none}
+    .study-details summary::after{content:'+';font-size:24px;line-height:1}
+    .study-details[open] summary::after{content:'−'}
+    .study-list{padding:0 22px 18px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+    .study-item{border:1px solid #e0eaf0;border-radius:12px;padding:12px 13px;background:#fafcfe}
+    .study-item strong{display:block;font-size:15px;color:#284961}.study-item p{margin:5px 0 0;color:#577085;font-size:13px;line-height:1.4}
+    footer{font-size:12px;line-height:1.6;color:#62798b;padding:26px 0 45px}
+    footer .note{max-width:1000px;border-top:1px solid #dce6ee;padding-top:19px}
+    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+    @media(max-width:950px){.hero{grid-template-columns:1fr 140px}.hero-visual{transform:scale(.8)}.filters{grid-template-columns:130px 1fr}.tier-field{grid-column:1/-1}.play-area{grid-template-columns:1fr}.sidebar{position:static;grid-template-columns:1fr 1fr}.stats{display:grid}.score-total{margin-top:12px}.study-list{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:650px){.wrap{padding:0 15px}.topbar-inner{min-height:66px}.toplink{font-size:10px}.brand{font-size:17px}.hero{display:block;padding:29px 0 22px}.hero-visual{display:none}.lead{font-size:16px}.filter-panel{padding:17px;margin-bottom:22px}.filters{grid-template-columns:1fr}.tier-field{grid-column:auto}.mode-grid{grid-template-columns:1fr;gap:10px}.mode-card{padding:14px 16px}.mode-card[aria-pressed="true"]{padding:13px 15px}.mode-icon{width:49px;height:49px;flex-basis:49px;font-size:25px}.activity{padding:19px 14px;min-height:0}.activity-header h2{font-size:20px}.matching-board{gap:8px;grid-template-columns:.9fr 1.1fr}.pair-column{gap:7px}.pair{padding:9px 9px;min-height:77px;font-size:13px;line-height:1.35}.pair.word{font-size:14px}.level-tag{font-size:9px;padding:2px 4px}.sidebar{grid-template-columns:1fr}.stats{display:block}.study-list{grid-template-columns:1fr}.sentence{font-size:15px;padding:13px 12px}.context-word{font-size:31px}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+
+    @media(max-width:650px){.filters{grid-template-columns:1fr}.tier-field{grid-column:1}}
+    /* Four-level streak medals */
+    .stats.trophy-bronze{border-color:#bb875e;background:linear-gradient(160deg,#fff5e9,#fff 73%)}
+    .stats.trophy-silver{border-color:#a8b6c5;background:linear-gradient(160deg,#f0f5f8,#fff 73%)}
+    .stats.trophy-gold{border-color:#ddb24c;background:linear-gradient(160deg,#fff4d5,#fff 73%)}
+    .stats.trophy-purple{border-color:#9570d4;background:linear-gradient(160deg,#f1e5ff,#fff 73%)}
+    .trophy-bronze .award{background:#e8c2a4;color:#7b3f1e}
+    .trophy-silver .award{background:#dbe4eb;color:#385367}
+    .trophy-gold .award{background:#ffe69d;color:#7d5000}
+    .trophy-purple .award{background:#dfd0ff;color:#6636a4}
+    .trophy-bronze .progress-fill{background:#b67946}
+    .trophy-silver .progress-fill{background:#788b9b}
+    .trophy-gold .progress-fill{background:#d0a132}
+    .trophy-purple .progress-fill{background:#7950c0}
+    .next-goal{font-size:14px;font-weight:800;color:#42637b;margin-top:14px;line-height:1.4;min-height:38px}
+    .medal-track{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:13px}
+    .medal-track span{display:block;text-align:center;font-size:11px;font-weight:800;border:1px solid #dee6ec;border-radius:9px;padding:6px 4px;background:#f7f9fb;color:#718393;white-space:nowrap}
+    .medal-track span.earned{color:#2e4b5d;border-color:#bed1dc}
+    .medal-track span[data-medal="bronze"].earned{color:#8b4924;background:#f8e6d8;border-color:#dbac8b}
+    .medal-track span[data-medal="silver"].earned{color:#476173;background:#edf2f6;border-color:#b7c7d2}
+    .medal-track span[data-medal="gold"].earned{color:#815b0b;background:#fff2c7;border-color:#ebc66c}
+    .medal-track span[data-medal="purple"].earned{color:#6840a0;background:#efe6ff;border-color:#b79ae6}
+    .lesson-list{padding:0 22px 18px;display:grid;gap:9px}
+    .lesson-row{border:1px solid #e2ebf0;border-radius:12px;padding:11px 14px;background:#fafcfd;display:grid;grid-template-columns:76px 1fr;gap:14px;align-items:start}
+    .lesson-num{font-size:12px;font-weight:850;color:#176d9c}
+    .lesson-focus{font-size:14px;font-weight:700;color:#284961}
+    .lesson-words{font-size:12px;color:#658095;margin-top:3px}
+    .teacher-inner{padding:0 22px 20px}
+    .teacher-inner p{color:#5b7589;font-size:13px;line-height:1.5;margin:0 0 12px}
+    .teacher-inner input[type=file]{width:100%;background:white;padding:11px;border:1px solid #cfdee6;border-radius:9px;font:inherit;font-size:13px}
+    .teacher-inner #import-message{margin-top:12px;font-weight:700;color:#215f85}
+    @media (max-width:650px){.lesson-row{grid-template-columns:1fr;gap:2px}.medal-track{grid-template-columns:repeat(2,1fr)}}
+  </style>
+</head>
+<body>
+  <header class="topbar"><div class="wrap topbar-inner"><div class="brand"><span class="brand-mark" aria-hidden="true">v.</span><span>Vocabulary Lab</span></div><span class="toplink">Whole-school vocabulary</span></div></header>
+  <main class="wrap">
+    <section class="hero"><div><p class="eyebrow">Practise · Understand · Remember</p><h1>Find the words.<br>Make them yours.</h1><p class="lead">Practise important words from your subjects. Choose a subject, year, topic and vocabulary tier, then challenge yourself.</p></div><div class="hero-visual" aria-hidden="true"><div class="tile one">Aa</div><div class="tile two">?</div><div class="tile three">✓</div></div></section>
+    <section class="filter-panel" aria-label="Choose vocabulary"><p class="section-kicker">01 &nbsp; Choose what to practise</p><div class="filters"><div><label class="field-label" for="subject">Subject</label><select id="subject" aria-label="Subject"></select></div><div><label class="field-label" for="year">Year group</label><select id="year"></select></div><div><label class="field-label" for="topic">Teaching unit / topic</label><select id="topic"></select></div><div class="tier-field"><span class="field-label">Vocabulary tier</span><div class="tier-switch" role="group" aria-label="Vocabulary tier"><button id="tier2" type="button" aria-pressed="true">Tier 2 · General</button><button id="tier3" type="button" aria-pressed="false">Tier 3 · Subject</button></div></div></div><div id="selection-summary" class="selection-summary" aria-live="polite"></div></section>
+    <section aria-labelledby="challenge-heading"><p class="section-kicker">02 &nbsp; Select a game</p><h2 id="challenge-heading" class="section-title">How would you like to practise?</h2><div class="mode-grid"><button class="mode-card" type="button" id="mode-match" aria-pressed="true"><span class="mode-icon" aria-hidden="true">⇄</span><span><span class="mode-heading" style="display:block">Match the meaning</span><span class="mode-desc">Connect five words with their definitions.</span></span></button><button class="mode-card" type="button" id="mode-context" aria-pressed="false"><span class="mode-icon" aria-hidden="true">“ ”</span><span><span class="mode-heading" style="display:block">Use it in context</span><span class="mode-desc">Choose the sentence that shows the meaning.</span></span></button></div></section>
+    <section class="play-area" aria-label="Vocabulary practice"><div><div id="game" class="activity" aria-live="off"></div><details class="study-details" id="word-details"><summary>Study this topic's vocabulary first</summary><div id="study-list" class="study-list"></div></details><details class="study-details" id="lesson-details"><summary>View this unit’s lesson map</summary><div class="lesson-list" id="lesson-list"></div></details></div><aside class="sidebar" aria-label="Practice statistics"><div id="stats" class="stats"><div class="stats-header"><h3>Your practice session</h3><span class="award" id="award">Getting started</span></div><div class="score-total" id="correct-total">0</div><div class="score-caption">correct answers this session</div><div class="scores"><div class="stat-small"><strong id="streak">0</strong><span>Correct in a row</span></div><div class="stat-small"><strong id="accuracy">—</strong><span>Accuracy</span></div></div><p class="next-goal" id="streak-goal">5 more correct to get Bronze</p><div class="progress" role="progressbar" aria-label="Progress towards the next streak milestone" aria-valuemin="0" aria-valuemax="25" aria-valuenow="0" id="streak-progress"><div class="progress-fill" id="streak-fill"></div></div><div class="medal-track" aria-label="Streak awards"><span data-medal="bronze">5 · Bronze</span><span data-medal="silver">10 · Silver</span><span data-medal="gold">25 · Gold</span><span data-medal="purple">50 · Purple</span></div><button class="small-reset" id="reset-stats" type="button">Reset session scores</button></div><div class="tip"><h3>✦ For students and parents</h3><p>First, try the matching game. Then switch to context questions to see if you can recognise what the words really mean. Discuss any tricky answers together.</p></div></aside></section>
+  </main>
+  <footer class="wrap"><div class="note"><strong>Whole-school pilot · English sample bank.</strong> The English questions are based on supplied curriculum materials and require teacher review before a wider student launch. Vocabulary data is loaded once at the start; switching topics or subjects requires no new database call. Scores are kept in this page only and are not transmitted or saved.</div></footer>
+  <script>
+
+  'use strict';
+  let WORDS = [];
+  let TOPICS = [];
+  let LESSON_MAP = [];
+  const $ = (id) => document.getElementById(id);
+  const escapeHTML = (v) => String(v == null ? '' : v).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const shuffle = (a) => { const s=[...a];for(let i=s.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[s[i],s[j]]=[s[j],s[i]];}return s;};
+  const state={subject:'English',year:7,topic:'y7-bad-beginning',tier:2,mode:'match',correct:0,attempts:0,streak:0,best:0,wrongWords:new Set(),match:null,context:null};
+  const wordsForSelection=()=>WORDS.filter(w=>w.subject===state.subject && Number(w.year)===state.year && w.topic_id===state.topic && Number(w.tier)===state.tier);
+  const currentTopic=()=>TOPICS.find(t=>t.subject===state.subject && t.id===state.topic);
+  function selectionLabels(){
+    const words=wordsForSelection(),u=currentTopic();
+    $('selection-summary').innerHTML=`<span class="pill">${words.length} words available</span><span class="pill">${state.tier===2?'Tier 2 · wider academic vocabulary':'Tier 3 · subject-specific vocabulary'}</span><span>${escapeHTML(u?.unit||'')} · Must / Should / Could</span>`;
+  }
+  function fillSubjects(){
+    const subjects=[...new Set(TOPICS.map(x=>x.subject))].sort((a,b)=>a.localeCompare(b));
+    if(!subjects.includes(state.subject))state.subject=subjects[0]||'English';
+    $('subject').innerHTML=subjects.map(s=>`<option value="${escapeHTML(s)}">${escapeHTML(s)}</option>`).join('');
+    $('subject').value=state.subject;
+  }
+  function fillYears(){
+    const years=[...new Set(TOPICS.filter(u=>u.subject===state.subject).map(u=>Number(u.year)))].sort((a,b)=>a-b);
+    if(!years.includes(state.year))state.year=years[0]||7;
+    $('year').innerHTML=years.map(y=>`<option value="${y}">Year ${y}</option>`).join('');$('year').value=String(state.year);
+  }
+  function fillTopics(){
+    const available=TOPICS.filter(x=>x.subject===state.subject && Number(x.year)===state.year);
+    if(!available.some(x=>x.id===state.topic))state.topic=available.length?available[0].id:'';
+    $('topic').innerHTML=available.map(x=>`<option value="${escapeHTML(x.id)}">${escapeHTML(x.topic)}</option>`).join('');$('topic').value=state.topic;
+  }
+  function refreshSelection(){
+    fillTopics();$('tier2').setAttribute('aria-pressed',String(state.tier===2));$('tier3').setAttribute('aria-pressed',String(state.tier===3));selectionLabels();renderStudy();renderLessonMap();beginGame();
+  }
+  function record(correct,id){
+    state.attempts++;
+    if(correct){state.correct++;state.streak++;state.best=Math.max(state.best,state.streak);}else{state.streak=0;state.wrongWords.add(id);}
+    renderStats();
+  }
+  const milestones=[{n:5,label:'Bronze',key:'bronze'},{n:10,label:'Silver',key:'silver'},{n:25,label:'Gold',key:'gold'},{n:50,label:'Purple',key:'purple'}];
+  function renderStats(){
+    const panel=$('stats'),s=state.streak;
+    const attained=milestones.filter(x=>s>=x.n).at(-1);
+    for(const m of milestones){panel.classList.toggle('trophy-'+m.key,attained?.key===m.key);const span=document.querySelector('[data-medal="'+m.key+'"]');if(span)span.classList.toggle('earned',s>=m.n);}
+    $('correct-total').textContent=state.correct;
+    $('streak').textContent=s;
+    $('accuracy').textContent=state.attempts?Math.round(100*state.correct/state.attempts)+'%':'—';
+    $('award').textContent=attained?attained.label+' unlocked!':'Start your streak';
+    const next=milestones.find(x=>s<x.n);
+    const last=attained?.n||0;
+    $('streak-goal').textContent=next?`${next.n-s} more correct ${next.n-s===1?'answer':'answers'} in a row to get ${next.label}.`:'Purple unlocked! 50 correct in a row — keep going!';
+    const max=next?.n||50;
+    const progressed=next?(s-last)/(max-last):1;
+    $('streak-fill').style.width=Math.round(Math.max(0,Math.min(1,progressed))*100)+'%';
+    $('streak-progress').setAttribute('aria-valuemin',String(last));
+    $('streak-progress').setAttribute('aria-valuenow',String(Math.min(max,s)));
+    $('streak-progress').setAttribute('aria-valuemax',String(max));
+    $('streak-progress').setAttribute('aria-valuetext',next?`${next.n-s} more correct answers until ${next.label}`:'Purple achieved');
+  }
+  function renderStudy(){
+    const sort={Must:0,Should:1,Could:2};
+    $('study-list').innerHTML=[...wordsForSelection()].sort((a,b)=>sort[a.level]-sort[b.level]).map(w=>`<article class="study-item"><strong>${escapeHTML(w.word)} <span class="level-tag">${escapeHTML(w.level)}</span></strong><p>${escapeHTML(w.definition)}</p><p><strong style="font-size:11px;font-weight:650;color:#71879b">Lesson link: ${escapeHTML(w.lesson_links)}</strong></p></article>`).join('')||'<p>No words are available yet for this tier.</p>';
+    $('word-details').open=false;
+  }
+  function renderLessonMap(){
+    const u=currentTopic();
+    const rows=LESSON_MAP.filter(r=>r.Subject===state.subject && r.Topic===u?.topic && Number(r.Year)===state.year);
+    $('lesson-list').innerHTML=rows.map(r=>`<div class="lesson-row"><div class="lesson-num">Lesson ${escapeHTML(r['Lesson(s)'])}</div><div><div class="lesson-focus">${escapeHTML(r['Lesson focus / key question'])}</div><div class="lesson-words">Vocabulary links: ${escapeHTML(r['Vocabulary emphasis'])}</div></div></div>`).join('')||'<p>No map available for this imported topic.</p>';
+    $('lesson-details').open=false;
+  }
+  function beginGame(){
+    $('mode-match').setAttribute('aria-pressed',String(state.mode==='match'));
+    $('mode-context').setAttribute('aria-pressed',String(state.mode==='context'));
+    if(!wordsForSelection().length){$('game').innerHTML='<div class="activity-header"><h2>No words in this selection</h2></div><p class="activity-intro">Choose another tier or topic.</p>';return;}
+    if(state.mode==='match')startMatching();else startContext();
+  }
+  function startMatching(){
+    const selected=shuffle(wordsForSelection()).slice(0,5);
+    state.match={selected,words:shuffle(selected),definitions:shuffle(selected),selectedWord:null,solved:new Set(),error:''};renderMatch();
+  }
+  function renderMatch(){
+    const s=state.match,done=s.solved.size===s.selected.length,game=$('game');
+    if(done){renderCompleted('All pairs matched!',`You matched ${s.selected.length} words with their meanings. Try a fresh set or switch games.`,'New matching round',startMatching);return;}
+    game.innerHTML=`<div class="activity-header"><h2>Match the meaning</h2><span class="small-label">${s.solved.size} / ${s.selected.length} pairs</span></div><p class="activity-intro">Tap a word on the left, then its meaning on the right. Correct pairs lock into place.</p><div class="matching-board"><div><p class="column-name">Words</p><div class="pair-column">${s.words.map(w=>`<button type="button" class="pair word ${s.solved.has(w.id)?'solved':''} ${s.selectedWord===w.id?'selected':''}" data-word="${escapeHTML(w.id)}" ${s.solved.has(w.id)?'disabled':''}><span>${escapeHTML(w.word)}</span><span class="level-tag">${escapeHTML(w.level)}</span></button>`).join('')}</div></div><div><p class="column-name">Meanings</p><div class="pair-column">${s.definitions.map(w=>`<button type="button" class="pair ${s.solved.has(w.id)?'solved':''}" data-definition="${escapeHTML(w.id)}" ${s.solved.has(w.id)?'disabled':''}><span>${escapeHTML(w.definition)}</span>${s.solved.has(w.id)?'<span aria-label="matched">✓</span>':''}</button>`).join('')}</div></div></div><div class="feedback ${s.error?'error':''}" role="status">${escapeHTML(s.error||(s.selectedWord?'Now choose the matching definition.':'Choose a word to begin.'))}</div><div class="game-actions"><button class="btn" id="new-round" type="button">Shuffle / new round</button></div>`;
+    game.querySelectorAll('[data-word]').forEach(btn=>btn.addEventListener('click',()=>{s.selectedWord=btn.dataset.word;s.error='';renderMatch();}));
+    game.querySelectorAll('[data-definition]').forEach(btn=>btn.addEventListener('click',()=>{if(!s.selectedWord){s.error='Choose a word on the left first.';renderMatch();return;}const correct=s.selectedWord===btn.dataset.definition;record(correct,s.selectedWord);if(correct){s.solved.add(s.selectedWord);s.selectedWord=null;s.error='';}else{s.error='Not quite — try another meaning for that word.';}renderMatch();}));
+    $('new-round').addEventListener('click',startMatching);
+  }
+  function startContext(){const order=shuffle(wordsForSelection());state.context={order,index:0,answered:false,choice:null,options:[]};buildOptions();renderContext();}
+  function buildOptions(){const c=state.context,w=c.order[c.index];if(!w){c.options=[];return;}c.options=shuffle([{text:w.correct,correct:true},{text:w.wrong1,correct:false},{text:w.wrong2,correct:false}]);c.answered=false;c.choice=null;}
+  function renderContext(){
+    const c=state.context;if(c.index>=c.order.length){renderCompleted('Context challenge complete!',`You worked through all ${c.order.length} words in this topic. Select the other tier or play a fresh round.`,'Play context game again',startContext);return;}
+    const w=c.order[c.index],game=$('game');
+    game.innerHTML=`<div class="activity-header"><h2>Use it in context</h2><span class="small-label">Question ${c.index+1} / ${c.order.length}</span></div><div class="context-top"><span class="pill">Tier ${state.tier}</span><span class="level-tag">${escapeHTML(w.level)}</span></div><div class="context-word">${escapeHTML(w.word)}</div><p class="context-question">Which sentence best demonstrates the meaning of this word?</p><div class="sentence-options">${c.options.map((o,i)=>`<button type="button" class="sentence ${c.answered?(o.correct?'correct':c.choice===i?'incorrect':''):''}" data-choice="${i}" ${c.answered?'disabled':''}><span class="letter">${String.fromCharCode(65+i)}</span><span>${escapeHTML(o.text)}</span></button>`).join('')}</div><div id="context-feedback" role="status">${c.answered?`<div class="feedback ${c.options[c.choice].correct?'success':'error'}">${c.options[c.choice].correct?'Correct — you recognised the meaning.':'Not quite. The green sentence best shows the meaning.'}</div><div class="explain"><strong>${escapeHTML(w.word)} means:</strong>${escapeHTML(w.definition)}<br><br><strong>Example using the word:</strong>${escapeHTML(w.model)}</div><div class="game-actions"><button type="button" class="btn primary" id="next-question">${c.index===c.order.length-1?'See results':'Next word →'}</button></div>`:''}</div>`;
+    if(!c.answered){game.querySelectorAll('[data-choice]').forEach(btn=>btn.addEventListener('click',()=>{if(c.answered)return;c.choice=Number(btn.dataset.choice);c.answered=true;record(c.options[c.choice].correct,w.id);renderContext();}));}
+    else{$('next-question').addEventListener('click',()=>{c.index++;buildOptions();renderContext();});}
+  }
+  function renderCompleted(title,description,label,action){
+    const game=$('game'),wrong=wordsForSelection().filter(w=>state.wrongWords.has(w.id)).map(w=>w.word);
+    game.innerHTML=`<div class="activity-header"><h2>Round complete</h2><span class="small-label">Keep practising</span></div><div class="complete"><div class="complete-symbol" aria-hidden="true">✓</div><h3>${escapeHTML(title)}</h3><p>${escapeHTML(description)}</p><button type="button" class="btn primary" id="replay">${escapeHTML(label)}</button></div>${wrong.length?`<div class="explain"><strong>Words to revisit this session</strong>${escapeHTML([...new Set(wrong)].join(' · '))}</div>`:''}`;
+    $('replay').addEventListener('click',action);
+  }
+  $('subject').addEventListener('change',e=>{state.subject=e.target.value;fillYears();refreshSelection();});
+  $('year').addEventListener('change',e=>{state.year=Number(e.target.value);refreshSelection();});
+  $('topic').addEventListener('change',e=>{state.topic=e.target.value;refreshSelection();});
+  $('tier2').addEventListener('click',()=>{if(state.tier!==2){state.tier=2;refreshSelection();}});
+  $('tier3').addEventListener('click',()=>{if(state.tier!==3){state.tier=3;refreshSelection();}});
+  $('mode-match').addEventListener('click',()=>{if(state.mode!=='match'){state.mode='match';beginGame();}});
+  $('mode-context').addEventListener('click',()=>{if(state.mode!=='context'){state.mode='context';beginGame();}});
+  $('reset-stats').addEventListener('click',()=>{state.correct=0;state.attempts=0;state.streak=0;state.best=0;state.wrongWords.clear();renderStats();beginGame();});
+  async function loadVocabulary(){
+    const status=$('game');
+    status.innerHTML='<div class="activity-header"><h2>Loading vocabulary…</h2></div><p class="activity-intro">Preparing your words and questions.</p>';
+    try {
+      // One load on opening the site; all subject and topic switches use in-memory data.
+      const [wordResponse,lessonResponse]=await Promise.all([
+        fetch('./vocabulary.json',{cache:'no-cache'}),
+        fetch('./lesson_map.json',{cache:'no-cache'})
+      ]);
+      if(!wordResponse.ok)throw new Error('Vocabulary file could not be loaded ('+wordResponse.status+').');
+      const bank=await wordResponse.json();
+      if(!Array.isArray(bank.words)||!bank.words.length)throw new Error('Vocabulary file contains no words.');
+      WORDS=bank.words.map(w=>({...w,subject:String(w.subject||'English')}));
+      TOPICS=(Array.isArray(bank.units)?bank.units:[]).map(u=>({...u,subject:String(u.subject||'English')}));
+      if(!TOPICS.length){
+        const groups=new Map();
+        for(const w of WORDS){
+          const id=String(w.subject)+'|'+String(w.year)+'|'+String(w.topic_id);
+          if(!groups.has(id))groups.set(id,{id:String(w.topic_id),subject:w.subject,year:Number(w.year),unit:w.unit||'',topic:w.topic});
+        }
+        TOPICS=[...groups.values()];
+      }
+      if(lessonResponse.ok){
+        const lessons=await lessonResponse.json();
+        LESSON_MAP=(Array.isArray(lessons.sow)?lessons.sow:[]).map(r=>({...r,Subject:String(r.Subject||'English')}));
+      }
+      fillSubjects();fillYears();refreshSelection();renderStats();
+    } catch(err){
+      status.innerHTML='<div class="activity-header"><h2>Unable to load vocabulary</h2></div><p class="activity-intro">The game files need to be hosted together on a website. Please reload this page. If the problem continues, contact your teacher.</p><p class="feedback error" id="load-error"></p><button class="btn primary" id="retry-load" type="button">Try again</button>';
+      $('load-error').textContent=String(err.message||err);
+      $('retry-load').addEventListener('click',loadVocabulary);
+    }
+  }
+  loadVocabulary();
+  </script>
+</body>
+</html>
