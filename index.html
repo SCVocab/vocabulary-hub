@@ -3,9 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#12314d">
-  <meta name="description" content="Practice Tier 2 and Tier 3 vocabulary by subject and year group. Free to access, no login needed.">
-  <title>St Crispin’s Vocabulary Hub | Learn and practise</title>
+  <meta name="theme-color" content="#184D3B">
+  <meta name="description" content="V-Lab: Grow your vocabulary. Excellence for all starts with excellent literacy. Practise vocabulary in every subject, free and without a login.">
+  <title>V-Lab | Grow your vocabulary</title>
+  <link rel="icon" type="image/png" href="./v-lab-oak.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&amp;display=swap" rel="stylesheet"></noscript>
   <style>
     :root { --ink:#173147; --muted:#60768a; --navy:#12314d; --blue:#1572a4; --sky:#e5f4fa; --paper:#f7f9fc; --white:#fff; --border:#d9e4eb; --focus:#176dae; --success:#127856; --danger:#ba3d47; --gold:#c28b20; --purple:#7844c2; --shadow:0 12px 33px rgba(16,46,71,.07); }
     *,*::before,*::after{box-sizing:border-box}
@@ -152,17 +157,197 @@
     .teacher-inner input[type=file]{width:100%;background:white;padding:11px;border:1px solid #cfdee6;border-radius:9px;font:inherit;font-size:13px}
     .teacher-inner #import-message{margin-top:12px;font-weight:700;color:#215f85}
     @media (max-width:650px){.lesson-row{grid-template-columns:1fr;gap:2px}.medal-track{grid-template-columns:repeat(2,1fr)}}
+
+    /* V-LAB brand + inclusive reading settings. Source game logic remains unchanged. */
+    :root {
+      --ink:#1b3027; --muted:#4a5e54; --navy:#184D3B; --blue:#184D3B;
+      --sky:#EAF3EF; --paper:#F8F7F3; --white:#ffffff; --border:#D0DDD5;
+      --focus:#A36A00; --success:#126A44; --danger:#A12E3A;
+      --gold:#F2C12E; --purple:#7548B9;
+      --shadow:0 12px 32px rgba(24,77,59,.08);
+      --reading:'Atkinson Hyperlegible',Verdana,Tahoma,Arial,sans-serif;
+      --heading:Tahoma,Arial,sans-serif;
+    }
+    body {font-family:var(--reading);font-size:18px;line-height:1.58;background:var(--paper);color:var(--ink)}
+    h1,h2,h3,.brand,.mode-heading {font-family:var(--heading)}
+    h1,h2,h3 {letter-spacing:-.025em}
+    button,select,input {font-family:var(--reading)}
+    button:focus-visible,select:focus-visible,summary:focus-visible {outline:3px solid var(--focus);outline-offset:3px}
+    .wrap {max-width:1230px}
+    .topbar {background:var(--navy);border-bottom:4px solid var(--gold)}
+    .topbar-inner {min-height:88px;gap:22px}
+    .brand {font-size:29px;letter-spacing:-.035em;gap:13px}
+    .brand-mark {width:64px;height:64px;background:#fffdf1;border-radius:16px;display:grid;place-items:center;box-shadow:0 3px 0 #ddad23;overflow:hidden;padding:5px;flex:0 0 64px}
+    .brand-mark img {width:100%;height:100%;object-fit:contain}
+    .toplink {font-family:var(--reading);font-size:17px;font-weight:700;letter-spacing:0;text-transform:none;color:#fff3c1;background:#285d49;border:1px solid #6c9b80;padding:10px 17px;border-radius:999px}
+    .hero {grid-template-columns:minmax(0,1fr) 280px;gap:36px;padding:42px 0 35px;align-items:center}
+    .hero-copy {min-width:0}
+    .eyebrow {font-family:var(--reading);font-size:21px;line-height:1.45;letter-spacing:0;text-transform:none;font-weight:700;color:#245e46;margin:0 0 13px;max-width:690px}
+    h1 {font-size:clamp(41px,4.5vw,61px);font-weight:800;line-height:1.12;letter-spacing:-.04em;color:var(--navy);margin:0 0 16px}
+    h1 span {display:inline-block;position:relative}
+    h1 span::after {content:"";position:absolute;left:1%;right:1%;bottom:-7px;height:5px;border-radius:5px;background:var(--gold)}
+    .lead {font-size:20px;line-height:1.58;max-width:720px;color:#334c3f;margin:20px 0 0}
+    .hero-trail {display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:18px;font-size:17px;font-weight:700;color:#24543c}
+    .trail-dot {width:7px;height:7px;border-radius:50%;background:var(--gold)}
+    .hero-visual {height:275px;width:275px;position:relative;transform:none}
+    .hero-visual::before {display:none}
+    .hero-leaf-frame {width:100%;height:100%;background:linear-gradient(160deg,#e4f0e8,#f7f3d8);border:1px solid #d2e3d5;border-radius:42px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;box-shadow:0 12px 24px rgba(24,77,59,.06)}
+    .hero-leaf {width:195px;height:193px;object-fit:contain;filter:drop-shadow(0 8px 6px rgba(24,77,59,.08))}
+    .hero-leaf-caption {text-align:center;font-size:16px;line-height:1.4;font-weight:700;color:#254e3d;margin-top:0}
+    .tile {display:none}
+    .filter-panel,.mode-card,.activity,.stats,.study-details {border-color:var(--border);box-shadow:var(--shadow)}
+    .filter-panel {padding:26px 27px 25px;margin:0 0 30px}
+    .section-kicker {font-family:var(--reading);font-size:16px;font-weight:700;letter-spacing:.025em;text-transform:none;color:#245d43;margin-bottom:13px}
+    .filters {grid-template-columns:160px 135px minmax(180px,1fr) minmax(240px,.95fr);gap:15px}
+    label.field-label,.field-label {font-size:17px;font-weight:700;color:#243f32;margin-bottom:8px}
+    select {border:2px solid #a1bbaa;color:var(--ink);height:59px;font-size:18px;font-weight:700;border-radius:12px;padding:11px 12px;background:white}
+    .tier-switch {min-height:59px;background:#edf3eb;padding:5px;gap:4px}
+    .tier-switch button {font-size:17px;line-height:1.25;font-weight:700;padding:8px 6px;color:#2f5440}
+    .tier-switch button[aria-pressed="true"] {background:#184D3B;color:white;box-shadow:0 2px 8px #123d2c31}
+    .selection-summary {font-size:16px;color:var(--muted);gap:9px;margin-top:17px}
+    .pill {background:#eff6f1;border:1px solid #c9ded0;color:#254a35;padding:6px 12px;font-size:16px;border-radius:999px}
+    .section-title {font-size:27px;color:var(--navy);margin-bottom:16px}
+    .mode-grid {gap:18px;margin-bottom:29px}
+    .mode-card {padding:23px 24px;gap:18px;border-radius:19px;min-height:104px}
+    .mode-card:hover {border-color:#739e87}
+    .mode-card[aria-pressed="true"] {border:2px solid var(--navy);padding:22px 23px;box-shadow:0 7px 22px #184d3b20;background:#f4faf5}
+    .mode-icon {width:62px;height:62px;flex-basis:62px;font-size:30px;background:#e3f0e9;color:var(--navy);border-radius:16px}
+    .mode-card:nth-child(2) .mode-icon {background:#fff0bd;color:#674e0d}
+    .mode-heading {font-size:23px;color:var(--navy);font-weight:800}
+    .mode-desc {font-size:17px;color:#3b5648;line-height:1.45}
+    .play-area {grid-template-columns:minmax(0,1fr) 280px;gap:19px}
+    .activity {padding:29px 29px 30px;border-radius:20px}
+    .activity-header h2 {font-size:27px;color:var(--navy)}
+    .activity-header {border-bottom:1px solid #cfddd3}
+    .small-label {font-size:16px;color:#415b4d;font-weight:700}
+    .activity-intro {font-size:18px;line-height:1.55;color:#3d5749;margin:18px 0 21px}
+    .matching-board {grid-template-columns:minmax(0,.9fr) minmax(0,1.2fr);gap:14px}
+    .column-name {font-size:15px;letter-spacing:.025em;color:#355b45;text-transform:none;font-weight:700;margin-bottom:11px}
+    .pair-column {grid-template-rows:repeat(5,minmax(81px,auto));gap:10px}
+    .pair {min-height:81px;font-size:18px;line-height:1.48;border-color:#cbdcd0;color:#20392b;background:#fff;padding:14px;min-width:0;overflow-wrap:break-word}
+    .pair.word {font-size:19px;background:#f8fbf6;color:#173d2a;font-weight:700;flex-wrap:wrap}
+    .pair:hover:not(:disabled) {border-color:#57836b;background:#f2f9f4}
+    .pair.selected {border-color:#0b6141;background:#def2e6}
+    .pair.solved {border-color:#8bc9aa;background:#e7f6ec;color:#155a3e;opacity:1}
+    .level-tag {font-size:13px;background:#eaf0e8;color:#365947;padding:4px 7px;letter-spacing:0;border-radius:7px}
+    .feedback {font-size:17px;line-height:1.5;color:#2e523d;background:#eff5f0;padding:14px 17px}
+    .feedback.success {background:#e4f5ea;color:#0b603b}
+    .feedback.error {background:#fff0ee;color:#93313a}
+    .btn {font-size:18px;min-height:52px;padding:12px 18px;border-color:#8fad9b;color:#1a4d35;border-radius:12px}
+    .btn.primary {background:#184D3B;border-color:#184D3B;color:white}
+    .context-word {font-size:clamp(35px,3.6vw,46px);color:var(--navy);line-height:1.16}
+    .context-question {font-size:20px;line-height:1.5;color:#254533}
+    .sentence {font-size:19px;line-height:1.55;min-height:76px;padding:17px 18px;color:#20382a;border-color:#cbdcd0}
+    .sentence:hover:not(:disabled) {border-color:#6a947a;background:#f4f9f5}
+    .letter {font-size:17px;width:36px;height:36px;flex-basis:36px;background:#edf1e8;color:#274f34}
+    .explain {font-size:18px;line-height:1.55;background:#eff7f0;color:#244b35}
+    .explain strong {color:#1a5034}
+    .stats h3 {font-size:20px;color:var(--navy)}
+    .stats {padding:21px}
+    .award {font-size:13px;letter-spacing:0;text-transform:none;font-weight:700}
+    .score-total {font-size:58px;color:var(--navy)}
+    .score-caption {font-size:16px;color:#496052}
+    .stat-small {background:#f0f6ee;padding:14px}
+    .stat-small strong {font-size:29px;color:#1b5238}
+    .stat-small span {font-size:16px;line-height:1.35;color:#365641}
+    .next-goal {font-size:17px;color:#1d5136;line-height:1.45;min-height:0;margin-top:17px}
+    .progress-fill {background:#2f8559}
+    .medal-track {gap:7px}
+    .medal-track span {font-size:14px;line-height:1.4;color:#48584b;white-space:normal;padding:9px 5px}
+    .small-reset {font-size:15px;color:#1c583d;padding:9px 1px}
+    .tip {background:#e9f2e9;border-color:#cadfd0;padding:19px}
+    .tip h3 {font-size:20px;color:#224f36}
+    .tip p {font-size:17px;color:#344f3e;line-height:1.6}
+    .complete h3 {font-size:26px;color:var(--navy)}
+    .complete p {font-size:18px;color:var(--muted)}
+    .study-details summary {font-size:19px;color:#1f5338;padding:20px 23px;min-height:61px}
+    .study-item {background:#fbfdf9;border-color:var(--border);padding:15px}
+    .study-item strong {font-size:19px;color:#204731}
+    .study-item p {font-size:17px;line-height:1.55;color:#365543}
+    .lesson-link {display:block;font-size:16px;font-weight:700;color:#315b40}
+    .lesson-num {font-size:17px;color:#1c5e40}
+    .lesson-focus {font-size:18px;color:#234b34}
+    .lesson-words {font-size:17px;color:#425c4b}
+    .lesson-row {background:#f8fbf7;border-color:#d0ddd3;grid-template-columns:100px 1fr;padding:14px 17px}
+    footer {font-size:16px;line-height:1.65;color:#486052;padding:30px 0 48px}
+    footer .note {border-top:1px solid #cedfd2;padding-top:20px}
+    @media(max-width:1050px){
+      .hero {grid-template-columns:minmax(0,1fr) 230px;gap:20px}
+      .hero-visual {width:230px;height:235px;transform:none}
+      .hero-leaf {width:170px;height:163px}
+      .filters {grid-template-columns:150px 130px 1fr;}
+      .tier-field {grid-column:1/-1}
+      .play-area {grid-template-columns:minmax(0,1fr) 255px}
+    }
+    @media(max-width:950px){
+      .play-area {grid-template-columns:1fr}
+      .sidebar {grid-template-columns:1fr 1fr;position:static}
+    }
+    @media(max-width:800px){
+      .hero {grid-template-columns:1fr 180px}
+      .hero-visual {width:180px;height:205px;transform:none}
+      .hero-leaf-frame {border-radius:29px}
+      .hero-leaf {width:137px;height:140px}
+      .hero-leaf-caption {font-size:14px}
+      .filters {grid-template-columns:1fr 1fr}
+      .tier-field {grid-column:1/-1}
+      .play-area {grid-template-columns:1fr}
+      .sidebar {grid-template-columns:1fr 1fr;position:static}
+    }
+    @media(max-width:650px){
+      body {font-size:18px}
+      .wrap {padding:0 17px}
+      .topbar-inner {min-height:77px}
+      .brand {font-size:26px;gap:9px}
+      .brand-mark {width:51px;height:51px;flex-basis:51px;border-radius:12px}
+      .toplink {font-size:13px;padding:8px 10px;max-width:158px;text-align:center;line-height:1.3}
+      .hero {display:block;padding:32px 0 24px}
+      .hero-visual {display:none}
+      .eyebrow {font-size:20px;line-height:1.46;margin-bottom:13px}
+      h1 {font-size:clamp(35px,9vw,49px);margin:0 0 15px}
+      .lead {font-size:18px;line-height:1.55;margin-top:18px}
+      .hero-trail {font-size:16px;gap:10px}
+      .filter-panel {padding:19px;margin-bottom:25px}
+      .filters {grid-template-columns:1fr;gap:16px}
+      .tier-field {grid-column:1}
+      .tier-switch button {font-size:16px;min-height:58px}
+      select {height:58px;font-size:18px}
+      .section-title {font-size:25px}
+      .mode-grid {grid-template-columns:1fr;gap:12px}
+      .mode-card {padding:16px 18px;min-height:93px}
+      .mode-card[aria-pressed="true"] {padding:15px 17px}
+      .mode-icon {width:55px;height:55px;flex-basis:55px;font-size:27px}
+      .mode-heading {font-size:21px}
+      .mode-desc {font-size:17px}
+      .activity {padding:20px 14px;min-height:0}
+      .activity-header h2 {font-size:23px}
+      .small-label {font-size:15px}
+      .matching-board {grid-template-columns:minmax(0,.87fr) minmax(0,1.13fr);gap:9px}
+      .pair-column {gap:9px}
+      .pair {min-height:87px;padding:13px 10px;font-size:17px;line-height:1.45;display:flex;align-items:center}
+      .pair.word {font-size:18px}
+      .level-tag {font-size:12px;padding:3px 6px}
+      .sentence {font-size:18px;padding:14px 13px}
+      .context-question {font-size:19px}
+      .context-word {font-size:36px}
+      .letter {width:34px;height:34px;flex-basis:34px}
+      .sidebar {grid-template-columns:1fr}
+      .study-list {grid-template-columns:1fr}
+      .lesson-row {grid-template-columns:1fr;gap:5px}
+      .lesson-num {font-size:17px}
+    }
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
   </style>
 </head>
 <body>
-  <header class="topbar"><div class="wrap topbar-inner"><div class="brand"><span class="brand-mark" aria-hidden="true">v.</span><span>Vocabulary Lab</span></div><span class="toplink">Whole-school vocabulary</span></div></header>
+  <header class="topbar"><div class="wrap topbar-inner"><div class="brand"><span class="brand-mark"><img src="./v-lab-oak.png" alt="" width="52" height="52"></span><span>V-Lab</span></div><span class="toplink">Literacy in every subject</span></div></header>
   <main class="wrap">
-    <section class="hero"><div><p class="eyebrow">Practise · Understand · Remember</p><h1>Find the words.<br>Make them yours.</h1><p class="lead">Practise important words from your subjects. Choose a subject, year, topic and vocabulary tier, then challenge yourself.</p></div><div class="hero-visual" aria-hidden="true"><div class="tile one">Aa</div><div class="tile two">?</div><div class="tile three">✓</div></div></section>
+    <section class="hero" aria-labelledby="hero-title"><div class="hero-copy"><p class="eyebrow">Excellence for all starts with excellent literacy</p><h1 id="hero-title">Grow your <span>vocabulary.</span></h1><p class="lead">Explore the language of learning across every subject. Choose your topic, practise key words and build confidence one answer at a time.</p><div class="hero-trail" aria-label="Learning journey"><span>Learn</span><span class="trail-dot" aria-hidden="true"></span><span>Practise</span><span class="trail-dot" aria-hidden="true"></span><span>Grow</span></div></div><div class="hero-visual" aria-hidden="true"><div class="hero-leaf-frame"><img class="hero-leaf" src="./v-lab-oak.png" alt="" width="256" height="240"><span class="hero-leaf-caption">Every subject.<br>Every learner.</span></div></div></section>
     <section class="filter-panel" aria-label="Choose vocabulary"><p class="section-kicker">01 &nbsp; Choose what to practise</p><div class="filters"><div><label class="field-label" for="subject">Subject</label><select id="subject" aria-label="Subject"></select></div><div><label class="field-label" for="year">Year group</label><select id="year"></select></div><div><label class="field-label" for="topic">Teaching unit / topic</label><select id="topic"></select></div><div class="tier-field"><span class="field-label">Vocabulary tier</span><div class="tier-switch" role="group" aria-label="Vocabulary tier"><button id="tier2" type="button" aria-pressed="true">Tier 2 · General</button><button id="tier3" type="button" aria-pressed="false">Tier 3 · Subject</button></div></div></div><div id="selection-summary" class="selection-summary" aria-live="polite"></div></section>
     <section aria-labelledby="challenge-heading"><p class="section-kicker">02 &nbsp; Select a game</p><h2 id="challenge-heading" class="section-title">How would you like to practise?</h2><div class="mode-grid"><button class="mode-card" type="button" id="mode-match" aria-pressed="true"><span class="mode-icon" aria-hidden="true">⇄</span><span><span class="mode-heading" style="display:block">Match the meaning</span><span class="mode-desc">Connect five words with their definitions.</span></span></button><button class="mode-card" type="button" id="mode-context" aria-pressed="false"><span class="mode-icon" aria-hidden="true">“ ”</span><span><span class="mode-heading" style="display:block">Use it in context</span><span class="mode-desc">Choose the sentence that shows the meaning.</span></span></button></div></section>
     <section class="play-area" aria-label="Vocabulary practice"><div><div id="game" class="activity" aria-live="off"></div><details class="study-details" id="word-details"><summary>Study this topic's vocabulary first</summary><div id="study-list" class="study-list"></div></details><details class="study-details" id="lesson-details"><summary>View this unit’s lesson map</summary><div class="lesson-list" id="lesson-list"></div></details></div><aside class="sidebar" aria-label="Practice statistics"><div id="stats" class="stats"><div class="stats-header"><h3>Your practice session</h3><span class="award" id="award">Getting started</span></div><div class="score-total" id="correct-total">0</div><div class="score-caption">correct answers this session</div><div class="scores"><div class="stat-small"><strong id="streak">0</strong><span>Correct in a row</span></div><div class="stat-small"><strong id="accuracy">—</strong><span>Accuracy</span></div></div><p class="next-goal" id="streak-goal">5 more correct to get Bronze</p><div class="progress" role="progressbar" aria-label="Progress towards the next streak milestone" aria-valuemin="0" aria-valuemax="25" aria-valuenow="0" id="streak-progress"><div class="progress-fill" id="streak-fill"></div></div><div class="medal-track" aria-label="Streak awards"><span data-medal="bronze">5 · Bronze</span><span data-medal="silver">10 · Silver</span><span data-medal="gold">25 · Gold</span><span data-medal="purple">50 · Purple</span></div><button class="small-reset" id="reset-stats" type="button">Reset session scores</button></div><div class="tip"><h3>✦ For students and parents</h3><p>First, try the matching game. Then switch to context questions to see if you can recognise what the words really mean. Discuss any tricky answers together.</p></div></aside></section>
   </main>
-  <footer class="wrap"><div class="note"><strong>Whole-school pilot · English sample bank.</strong> The English questions are based on supplied curriculum materials and require teacher review before a wider student launch. Vocabulary data is loaded once at the start; switching topics or subjects requires no new database call. Scores are kept in this page only and are not transmitted or saved.</div></footer>
+  <footer class="wrap"><div class="note"><strong>V-Lab · English pilot.</strong> The English questions are based on supplied curriculum materials and require teacher review before a wider student launch. Vocabulary data is loaded once at the start; switching topics or subjects requires no new database call. Scores are kept in this page only and are not transmitted or saved.</div></footer>
   <script>
 
   'use strict';
@@ -225,7 +410,7 @@
   }
   function renderStudy(){
     const sort={Must:0,Should:1,Could:2};
-    $('study-list').innerHTML=[...wordsForSelection()].sort((a,b)=>sort[a.level]-sort[b.level]).map(w=>`<article class="study-item"><strong>${escapeHTML(w.word)} <span class="level-tag">${escapeHTML(w.level)}</span></strong><p>${escapeHTML(w.definition)}</p><p><strong style="font-size:11px;font-weight:650;color:#71879b">Lesson link: ${escapeHTML(w.lesson_links)}</strong></p></article>`).join('')||'<p>No words are available yet for this tier.</p>';
+    $('study-list').innerHTML=[...wordsForSelection()].sort((a,b)=>sort[a.level]-sort[b.level]).map(w=>`<article class="study-item"><strong>${escapeHTML(w.word)} <span class="level-tag">${escapeHTML(w.level)}</span></strong><p>${escapeHTML(w.definition)}</p><p><strong class="lesson-link">Lesson link: ${escapeHTML(w.lesson_links)}</strong></p></article>`).join('')||'<p>No words are available yet for this tier.</p>';
     $('word-details').open=false;
   }
   function renderLessonMap(){
