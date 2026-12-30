@@ -74,6 +74,15 @@ select:disabled{background:#eef3ef}
 .chosen{border:1px solid #cbdbd0;border-radius:11px;padding:10px 13px;display:flex;justify-content:space-between;gap:10px;align-items:center;background:#f7faf6;font-size:17px;font-weight:700}
 .chosen button{background:none;border:0;color:#7a3226;font-size:16px;padding:5px;font-weight:700}
 .disclaimer{font-size:16px;color:#4d6151;line-height:1.55;border-top:1px solid var(--line);padding-top:15px;margin-top:20px}
+/* Compact contribution footer. Public page, but no public write access. */
+.contribute-footer{margin:34px 0 0;padding:18px 5px 0;border-top:2px solid #d5e1d7;display:flex;align-items:center;justify-content:space-between;gap:10px 24px;flex-wrap:wrap;font-size:16px;line-height:1.45;color:#37503e}
+.contribute-footer strong{font:700 17px Tahoma,Arial,sans-serif;color:var(--green)}
+.contribute-footer .footer-note{font-size:14px;color:#526756;max-width:560px}
+.contribute-links{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:7px 18px}
+.contribute-links a{font-size:16px;font-weight:700;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1.5px;color:#1a5739;padding:8px 2px;min-height:42px}
+.contribute-links a:hover{color:#000;text-decoration-thickness:3px}
+@media(max-width:650px){.contribute-footer{padding-top:18px}.contribute-links{justify-content:flex-start;gap:5px 14px}.contribute-links a{font-size:15px}}
+
 #notice{font-size:16px;color:#7b391b;min-height:24px;line-height:1.45;margin:12px 0 0;font-weight:700}
 #board[hidden]{display:none}
 .board-shell{position:fixed;inset:0;z-index:100;background:#253a30;display:flex;align-items:center;justify-content:center;overflow:auto}
@@ -132,6 +141,14 @@ select:disabled{background:#eef3ef}
 <button class="btn primary" type="submit">+ Add to this lesson</button><small>Use short, clear definitions and examples for the six-card board. Added words disappear on refresh and never change your Google Sheet.</small></form>
 <p class="disclaimer">This is a public display and preparation tool, not a password-protected staff portal. It only reads approved vocabulary; nothing entered here is sent to or saved in the database.</p>
 </aside></section>
+<footer class="contribute-footer" aria-label="Contribute vocabulary to V-Lab">
+  <div><strong>Contribute to V-Lab</strong><div class="footer-note">One glossary for words and lesson links. Submissions are reviewed before they appear in the games.</div></div>
+  <nav class="contribute-links" aria-label="V-Lab vocabulary submissions">
+    <a href="./V-Lab_Master_Glossary_Template.xlsx" download>Excel template</a>
+    <a href="./V-Lab_One_Glossary_Columns.csv" download>Blank CSV</a>
+    <a href="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=vZ1d0Ek7uUebLtY-odObbi4JzZews4lMuhwsOjpukERUN0UxVFpGNVNOUVJCREhSN0pMS0FOTVUySSQlQCN0PWcu" target="_blank" rel="noopener noreferrer">Submit vocabulary &#8599;</a>
+  </nav>
+</footer>
 </main>
 <div id="board" class="board-shell" hidden role="dialog" aria-modal="true" aria-label="Vocab activator board">
 <section class="board-stage" id="board-stage" aria-label="Widescreen vocabulary display">
@@ -141,6 +158,7 @@ select:disabled{background:#eef3ef}
 <script>
 'use strict';
 const $=id=>document.getElementById(id);
+
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const normal=s=>String(s??'').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
 let WORDS=[],LESSONS=[];
@@ -284,13 +302,31 @@ $('exit-board').addEventListener('click',closeBoard);
 $('reveal-all').addEventListener('click',()=>{$('board-grid').querySelectorAll('[data-flip]').forEach(b=>{b.classList.add('is-flipped');b.setAttribute('aria-pressed','true');});});
 $('hide-all').addEventListener('click',()=>{$('board-grid').querySelectorAll('[data-flip]').forEach(b=>{b.classList.remove('is-flipped');b.setAttribute('aria-pressed','false');});});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('board').hidden)closeBoard();});
+  // New lesson mappings are delivered inside vocabulary.json; keep the original
+  // English lesson map as a fallback while the master glossary is being filled.
+  // An explicit lesson focus from the master glossary takes precedence.
+  function combinedLessonMap(legacy, published) {
+    const rows = new Map();
+    const key = r => [String(r.Subject||'English').trim().toLowerCase(),Number(r.Year),String(r.Topic||'').trim().toLowerCase(),String(r['Lesson(s)']||'').trim()].join('|');
+    for(const r of legacy) rows.set(key(r),r);
+    for(const r of published) {
+      const previous = rows.get(key(r));
+      const incomplete = String(r.Status||'').includes('Lesson focus not supplied');
+      if(previous && incomplete) continue;
+      rows.set(key(r),r);
+    }
+    return [...rows.values()];
+  }
 async function init(){
   try{
     const [wordResponse,lessonResponse]=await Promise.all([fetch('./vocabulary.json',{cache:'no-cache'}),fetch('./lesson_map.json',{cache:'no-cache'})]);
     if(!wordResponse.ok)throw new Error('The approved vocabulary could not be loaded.');
     const wordData=await wordResponse.json();
     WORDS=(Array.isArray(wordData.words)?wordData.words:[]).map(w=>({...w,subject:String(w.subject||'English')}));
-    if(lessonResponse.ok){const map=await lessonResponse.json();LESSONS=(Array.isArray(map.sow)?map.sow:[]).map(r=>({...r,Subject:String(r.Subject||'English')}));}
+    const newLessons=(Array.isArray(wordData.sow)?wordData.sow:[]).map(r=>({...r,Subject:String(r.Subject||'English')}));
+    let originalLessons=[];
+    if(lessonResponse.ok){const map=await lessonResponse.json();originalLessons=(Array.isArray(map.sow)?map.sow:[]).map(r=>({...r,Subject:String(r.Subject||'English')}));}
+    LESSONS=combinedLessonMap(originalLessons,newLessons);
     changeSubject();
   }catch(error){$('word-options').innerHTML='<div class="empty">Unable to load the published vocabulary. Reload the page or check that vocabulary.json and lesson_map.json are available alongside teacher.html.</div>';note(error.message||String(error));}
 }

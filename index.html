@@ -501,6 +501,21 @@
   $('mode-match').addEventListener('click',()=>{if(state.mode!=='match'){state.mode='match';beginGame();}});
   $('mode-context').addEventListener('click',()=>{if(state.mode!=='context'){state.mode='context';beginGame();}});
   $('reset-stats').addEventListener('click',()=>{if(!window.confirm('Reset all scores and your current streak in this tab?'))return;state.correct=0;state.attempts=0;state.streak=0;state.best=0;state.wrongWords.clear();saveStats();renderStats();beginGame();});
+  // New lesson mappings are delivered inside vocabulary.json; keep the original
+  // English lesson map as a fallback while the master glossary is being filled.
+  // An explicit lesson focus from the master glossary takes precedence.
+  function combinedLessonMap(legacy, published) {
+    const rows = new Map();
+    const key = r => [String(r.Subject||'English').trim().toLowerCase(),Number(r.Year),String(r.Topic||'').trim().toLowerCase(),String(r['Lesson(s)']||'').trim()].join('|');
+    for(const r of legacy) rows.set(key(r),r);
+    for(const r of published) {
+      const previous = rows.get(key(r));
+      const incomplete = String(r.Status||'').includes('Lesson focus not supplied');
+      if(previous && incomplete) continue;
+      rows.set(key(r),r);
+    }
+    return [...rows.values()];
+  }
   async function loadVocabulary(){
     const status=$('game');
     status.innerHTML='<div class="activity-header"><h2>Loading vocabulary…</h2></div><p class="activity-intro">Preparing your words and questions.</p>';
@@ -523,10 +538,13 @@
         }
         TOPICS=[...groups.values()];
       }
+      const publishedLessons=(Array.isArray(bank.sow)?bank.sow:[]).map(r=>({...r,Subject:String(r.Subject||'English')}));
+      let originalLessons=[];
       if(lessonResponse.ok){
         const lessons=await lessonResponse.json();
-        LESSON_MAP=(Array.isArray(lessons.sow)?lessons.sow:[]).map(r=>({...r,Subject:String(r.Subject||'English')}));
+        originalLessons=(Array.isArray(lessons.sow)?lessons.sow:[]).map(r=>({...r,Subject:String(r.Subject||'English')}));
       }
+      LESSON_MAP=combinedLessonMap(originalLessons,publishedLessons);
       fillSubjects();fillYears();refreshSelection();renderStats();
     } catch(err){
       status.innerHTML='<div class="activity-header"><h2>Unable to load vocabulary</h2></div><p class="activity-intro">The game files need to be hosted together on a website. Please reload this page. If the problem continues, contact your teacher.</p><p class="feedback error" id="load-error"></p><button class="btn primary" id="retry-load" type="button">Try again</button>';
