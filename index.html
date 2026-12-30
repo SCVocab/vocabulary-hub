@@ -227,8 +227,16 @@
     .pair {min-height:81px;font-size:18px;line-height:1.48;border-color:#cbdcd0;color:#20392b;background:#fff;padding:14px;min-width:0;overflow-wrap:break-word}
     .pair.word {font-size:19px;background:#f8fbf6;color:#173d2a;font-weight:700;flex-wrap:wrap}
     .pair:hover:not(:disabled) {border-color:#57836b;background:#f2f9f4}
-    .pair.selected {border-color:#0b6141;background:#def2e6}
-    .pair.solved {border-color:#8bc9aa;background:#e7f6ec;color:#155a3e;opacity:1}
+    .pair.word {background:#ffffff;border-color:#c5d5ca;color:#173d2a}
+    .pair.word:hover:not(:disabled) {background:#fffdf4;border-color:#c48d11}
+    .pair.word.selected:hover:not(:disabled) {background:#fff0aa;border:3px solid #936200;color:#2b2613}
+    .pair.selected,.pair.word.selected {background:#fff0aa;border:3px solid #936200;color:#2b2613;padding:13px}
+    .pair.solved,.pair.word.solved {background:#184D3B;border-color:#184D3B;color:#fff;opacity:1}
+    .pair.solved .level-tag {background:#fff2be;color:#4f3800}
+    .pair.solved:hover:not(:disabled) {background:#184D3B}
+    .pair.solved:disabled {background:#184D3B;border-color:#184D3B;color:#fff;opacity:1}
+    .pair.solved:disabled .level-tag {background:#fff2be;color:#4f3800}
+    .pair:focus-visible {outline:4px solid #b17806;outline-offset:2px}
     .level-tag {font-size:13px;background:#eaf0e8;color:#365947;padding:4px 7px;letter-spacing:0;border-radius:7px}
     .feedback {font-size:17px;line-height:1.5;color:#2e523d;background:#eff5f0;padding:14px 17px}
     .feedback.success {background:#e4f5ea;color:#0b603b}
@@ -243,14 +251,23 @@
     .explain {font-size:18px;line-height:1.55;background:#eff7f0;color:#244b35}
     .explain strong {color:#1a5034}
     .stats h3 {font-size:20px;color:var(--navy)}
+    .stats-header {display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center}
+    .stats-header h3 {font-size:21px;line-height:1.4;text-align:center;letter-spacing:0}
     .stats {padding:21px}
     .award {font-size:13px;letter-spacing:0;text-transform:none;font-weight:700}
+    .stats-header .award {font-size:15px;line-height:1.35;padding:8px 15px;max-width:100%;display:inline-block;text-align:center}
     .score-total {font-size:58px;color:var(--navy)}
+    .score-total {text-align:center;margin-top:17px;line-height:1.1;letter-spacing:0}
     .score-caption {font-size:16px;color:#496052}
+    .score-caption {text-align:center;line-height:1.4}
+    .stat-small {text-align:center}
     .stat-small {background:#f0f6ee;padding:14px}
     .stat-small strong {font-size:29px;color:#1b5238}
     .stat-small span {font-size:16px;line-height:1.35;color:#365641}
     .next-goal {font-size:17px;color:#1d5136;line-height:1.45;min-height:0;margin-top:17px}
+    .next-goal {text-align:center;font-weight:700}
+    .streak-note {font-size:14px;line-height:1.45;color:#4b6151;text-align:center;margin:14px 0 0}
+    .small-reset {display:block;margin:14px auto 0;text-align:center}
     .progress-fill {background:#2f8559}
     .medal-track {gap:7px}
     .medal-track span {font-size:14px;line-height:1.4;color:#48584b;white-space:normal;padding:9px 5px}
@@ -340,14 +357,14 @@
   </style>
 </head>
 <body>
-  <header class="topbar"><div class="wrap topbar-inner"><div class="brand"><span class="brand-mark"><img src="./v-lab-oak.png" alt="" width="52" height="52"></span><span>V-Lab</span></div><span class="toplink">Literacy in every subject</span></div></header>
+  <header class="topbar"><div class="wrap topbar-inner"><div class="brand"><span class="brand-mark"><img src="./v-lab-oak.png" alt="" width="52" height="52"></span><span>V-Lab</span></div><a class="toplink" href="./teacher.html" target="_blank" rel="noopener noreferrer" title="Open Classroom Vocab Activator in a new tab" aria-label="Open Classroom tools in a new tab">Classroom tools &#8599;</a></div></header>
   <main class="wrap">
     <section class="hero" aria-labelledby="hero-title"><div class="hero-copy"><p class="eyebrow">Excellence for all starts with excellent literacy</p><h1 id="hero-title">Grow your <span>vocabulary.</span></h1><p class="lead">Explore the language of learning across every subject. Choose your topic, practise key words and build confidence one answer at a time.</p><div class="hero-trail" aria-label="Learning journey"><span>Learn</span><span class="trail-dot" aria-hidden="true"></span><span>Practise</span><span class="trail-dot" aria-hidden="true"></span><span>Grow</span></div></div><div class="hero-visual" aria-hidden="true"><div class="hero-leaf-frame"><img class="hero-leaf" src="./v-lab-oak.png" alt="" width="256" height="240"><span class="hero-leaf-caption">Every subject.<br>Every learner.</span></div></div></section>
     <section class="filter-panel" aria-label="Choose vocabulary"><p class="section-kicker">01 &nbsp; Choose what to practise</p><div class="filters"><div><label class="field-label" for="subject">Subject</label><select id="subject" aria-label="Subject"></select></div><div><label class="field-label" for="year">Year group</label><select id="year"></select></div><div><label class="field-label" for="topic">Teaching unit / topic</label><select id="topic"></select></div><div class="tier-field"><span class="field-label">Vocabulary tier</span><div class="tier-switch" role="group" aria-label="Vocabulary tier"><button id="tier2" type="button" aria-pressed="true">Tier 2 · General</button><button id="tier3" type="button" aria-pressed="false">Tier 3 · Subject</button></div></div></div><div id="selection-summary" class="selection-summary" aria-live="polite"></div></section>
     <section aria-labelledby="challenge-heading"><p class="section-kicker">02 &nbsp; Select a game</p><h2 id="challenge-heading" class="section-title">How would you like to practise?</h2><div class="mode-grid"><button class="mode-card" type="button" id="mode-match" aria-pressed="true"><span class="mode-icon" aria-hidden="true">⇄</span><span><span class="mode-heading" style="display:block">Match the meaning</span><span class="mode-desc">Connect five words with their definitions.</span></span></button><button class="mode-card" type="button" id="mode-context" aria-pressed="false"><span class="mode-icon" aria-hidden="true">“ ”</span><span><span class="mode-heading" style="display:block">Use it in context</span><span class="mode-desc">Choose the sentence that shows the meaning.</span></span></button></div></section>
-    <section class="play-area" aria-label="Vocabulary practice"><div><div id="game" class="activity" aria-live="off"></div><details class="study-details" id="word-details"><summary>Study this topic's vocabulary first</summary><div id="study-list" class="study-list"></div></details><details class="study-details" id="lesson-details"><summary>View this unit’s lesson map</summary><div class="lesson-list" id="lesson-list"></div></details></div><aside class="sidebar" aria-label="Practice statistics"><div id="stats" class="stats"><div class="stats-header"><h3>Your practice session</h3><span class="award" id="award">Getting started</span></div><div class="score-total" id="correct-total">0</div><div class="score-caption">correct answers this session</div><div class="scores"><div class="stat-small"><strong id="streak">0</strong><span>Correct in a row</span></div><div class="stat-small"><strong id="accuracy">—</strong><span>Accuracy</span></div></div><p class="next-goal" id="streak-goal">5 more correct to get Bronze</p><div class="progress" role="progressbar" aria-label="Progress towards the next streak milestone" aria-valuemin="0" aria-valuemax="25" aria-valuenow="0" id="streak-progress"><div class="progress-fill" id="streak-fill"></div></div><div class="medal-track" aria-label="Streak awards"><span data-medal="bronze">5 · Bronze</span><span data-medal="silver">10 · Silver</span><span data-medal="gold">25 · Gold</span><span data-medal="purple">50 · Purple</span></div><button class="small-reset" id="reset-stats" type="button">Reset session scores</button></div><div class="tip"><h3>✦ For students and parents</h3><p>First, try the matching game. Then switch to context questions to see if you can recognise what the words really mean. Discuss any tricky answers together.</p></div></aside></section>
+    <section class="play-area" aria-label="Vocabulary practice"><div><div id="game" class="activity" aria-live="off"></div><details class="study-details" id="word-details"><summary>Study this topic's vocabulary first</summary><div id="study-list" class="study-list"></div></details><details class="study-details" id="lesson-details"><summary>View this unit’s lesson map</summary><div class="lesson-list" id="lesson-list"></div></details></div><aside class="sidebar" aria-label="Practice statistics"><div id="stats" class="stats"><div class="stats-header"><h3>Your practice session</h3><span class="award" id="award">Getting started</span></div><div class="score-total" id="correct-total">0</div><div class="score-caption">correct answers this session</div><div class="scores"><div class="stat-small"><strong id="streak">0</strong><span>Correct in a row</span></div><div class="stat-small"><strong id="accuracy">—</strong><span>Accuracy</span></div></div><p class="next-goal" id="streak-goal">5 more correct to get Bronze</p><p class="streak-note">Switch subjects, topics or games without losing your streak.</p><div class="progress" role="progressbar" aria-label="Progress towards the next streak milestone" aria-valuemin="0" aria-valuemax="25" aria-valuenow="0" id="streak-progress"><div class="progress-fill" id="streak-fill"></div></div><div class="medal-track" aria-label="Streak awards"><span data-medal="bronze">5 · Bronze</span><span data-medal="silver">10 · Silver</span><span data-medal="gold">25 · Gold</span><span data-medal="purple">50 · Purple</span></div><button class="small-reset" id="reset-stats" type="button">Reset session scores</button></div><div class="tip"><h3>✦ For students and parents</h3><p>First, try the matching game. Then switch to context questions to see if you can recognise what the words really mean. Discuss any tricky answers together.</p></div></aside></section>
   </main>
-  <footer class="wrap"><div class="note"><strong>V-Lab · English pilot.</strong> The English questions are based on supplied curriculum materials and require teacher review before a wider student launch. Vocabulary data is loaded once at the start; switching topics or subjects requires no new database call. Scores are kept in this page only and are not transmitted or saved.</div></footer>
+  <footer class="wrap"><div class="note"><strong>V-Lab · English pilot.</strong> The English questions are based on supplied curriculum materials and require teacher review before a wider student launch. Vocabulary data is loaded once at the start; switching topics or subjects requires no new database call. Scores are saved only in this browser tab, so they survive a refresh. They are not transmitted to a server.</div></footer>
   <script>
 
   'use strict';
@@ -358,6 +375,30 @@
   const escapeHTML = (v) => String(v == null ? '' : v).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const shuffle = (a) => { const s=[...a];for(let i=s.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[s[i],s[j]]=[s[j],s[i]];}return s;};
   const state={subject:'English',year:7,topic:'y7-bad-beginning',tier:2,mode:'match',correct:0,attempts:0,streak:0,best:0,wrongWords:new Set(),match:null,context:null};
+  // SessionStorage keeps streaks through refreshes, but not across unrelated pupils'
+  // browser tabs. No account or server-side tracking is used.
+  const SESSION_KEY='v-lab-practice-stats-v1';
+  function restoreStats(){
+    try {
+      const saved=JSON.parse(window.sessionStorage.getItem(SESSION_KEY)||'null');
+      if(!saved||saved.version!==1)return;
+      const n=(value)=>Number.isSafeInteger(value)&&value>=0&&value<=1000000?value:0;
+      state.correct=n(saved.correct);
+      state.attempts=Math.max(state.correct,n(saved.attempts));
+      state.streak=Math.min(state.correct,n(saved.streak));
+      state.best=Math.max(state.streak,n(saved.best));
+      state.wrongWords=new Set(Array.isArray(saved.wrongWords)?saved.wrongWords.filter(x=>typeof x==='string').slice(0,1000):[]);
+    } catch(err) { /* Browsers that disable storage still run the games normally. */ }
+  }
+  function saveStats(){
+    try {
+      window.sessionStorage.setItem(SESSION_KEY,JSON.stringify({
+        version:1,correct:state.correct,attempts:state.attempts,
+        streak:state.streak,best:state.best,wrongWords:[...state.wrongWords]
+      }));
+    } catch(err) { /* Not critical to answering questions. */ }
+  }
+  restoreStats();
   const wordsForSelection=()=>WORDS.filter(w=>w.subject===state.subject && Number(w.year)===state.year && w.topic_id===state.topic && Number(w.tier)===state.tier);
   const currentTopic=()=>TOPICS.find(t=>t.subject===state.subject && t.id===state.topic);
   function selectionLabels(){
@@ -386,6 +427,7 @@
   function record(correct,id){
     state.attempts++;
     if(correct){state.correct++;state.streak++;state.best=Math.max(state.best,state.streak);}else{state.streak=0;state.wrongWords.add(id);}
+    saveStats();
     renderStats();
   }
   const milestones=[{n:5,label:'Bronze',key:'bronze'},{n:10,label:'Silver',key:'silver'},{n:25,label:'Gold',key:'gold'},{n:50,label:'Purple',key:'purple'}];
@@ -432,7 +474,7 @@
   function renderMatch(){
     const s=state.match,done=s.solved.size===s.selected.length,game=$('game');
     if(done){renderCompleted('All pairs matched!',`You matched ${s.selected.length} words with their meanings. Try a fresh set or switch games.`,'New matching round',startMatching);return;}
-    game.innerHTML=`<div class="activity-header"><h2>Match the meaning</h2><span class="small-label">${s.solved.size} / ${s.selected.length} pairs</span></div><p class="activity-intro">Tap a word on the left, then its meaning on the right. Correct pairs lock into place.</p><div class="matching-board"><div><p class="column-name">Words</p><div class="pair-column">${s.words.map(w=>`<button type="button" class="pair word ${s.solved.has(w.id)?'solved':''} ${s.selectedWord===w.id?'selected':''}" data-word="${escapeHTML(w.id)}" ${s.solved.has(w.id)?'disabled':''}><span>${escapeHTML(w.word)}</span><span class="level-tag">${escapeHTML(w.level)}</span></button>`).join('')}</div></div><div><p class="column-name">Meanings</p><div class="pair-column">${s.definitions.map(w=>`<button type="button" class="pair ${s.solved.has(w.id)?'solved':''}" data-definition="${escapeHTML(w.id)}" ${s.solved.has(w.id)?'disabled':''}><span>${escapeHTML(w.definition)}</span>${s.solved.has(w.id)?'<span aria-label="matched">✓</span>':''}</button>`).join('')}</div></div></div><div class="feedback ${s.error?'error':''}" role="status">${escapeHTML(s.error||(s.selectedWord?'Now choose the matching definition.':'Choose a word to begin.'))}</div><div class="game-actions"><button class="btn" id="new-round" type="button">Shuffle / new round</button></div>`;
+    game.innerHTML=`<div class="activity-header"><h2>Match the meaning</h2><span class="small-label">${s.solved.size} / ${s.selected.length} pairs</span></div><p class="activity-intro">Tap a word on the left, then its meaning on the right. Correct pairs lock into place.</p><div class="matching-board"><div><p class="column-name">Words</p><div class="pair-column">${s.words.map(w=>`<button type="button" class="pair word ${s.solved.has(w.id)?'solved':''} ${s.selectedWord===w.id?'selected':''}" aria-pressed="${s.selectedWord===w.id}" data-word="${escapeHTML(w.id)}" ${s.solved.has(w.id)?'disabled':''}><span>${escapeHTML(w.word)}</span><span class="level-tag">${escapeHTML(w.level)}</span></button>`).join('')}</div></div><div><p class="column-name">Meanings</p><div class="pair-column">${s.definitions.map(w=>`<button type="button" class="pair ${s.solved.has(w.id)?'solved':''}" data-definition="${escapeHTML(w.id)}" ${s.solved.has(w.id)?'disabled':''}><span>${escapeHTML(w.definition)}</span>${s.solved.has(w.id)?'<span aria-label="matched">✓</span>':''}</button>`).join('')}</div></div></div><div class="feedback ${s.error?'error':''}" role="status">${escapeHTML(s.error||(s.selectedWord?'Now choose the matching definition.':'Choose a word to begin.'))}</div><div class="game-actions"><button class="btn" id="new-round" type="button">Shuffle / new round</button></div>`;
     game.querySelectorAll('[data-word]').forEach(btn=>btn.addEventListener('click',()=>{s.selectedWord=btn.dataset.word;s.error='';renderMatch();}));
     game.querySelectorAll('[data-definition]').forEach(btn=>btn.addEventListener('click',()=>{if(!s.selectedWord){s.error='Choose a word on the left first.';renderMatch();return;}const correct=s.selectedWord===btn.dataset.definition;record(correct,s.selectedWord);if(correct){s.solved.add(s.selectedWord);s.selectedWord=null;s.error='';}else{s.error='Not quite — try another meaning for that word.';}renderMatch();}));
     $('new-round').addEventListener('click',startMatching);
@@ -458,7 +500,7 @@
   $('tier3').addEventListener('click',()=>{if(state.tier!==3){state.tier=3;refreshSelection();}});
   $('mode-match').addEventListener('click',()=>{if(state.mode!=='match'){state.mode='match';beginGame();}});
   $('mode-context').addEventListener('click',()=>{if(state.mode!=='context'){state.mode='context';beginGame();}});
-  $('reset-stats').addEventListener('click',()=>{state.correct=0;state.attempts=0;state.streak=0;state.best=0;state.wrongWords.clear();renderStats();beginGame();});
+  $('reset-stats').addEventListener('click',()=>{if(!window.confirm('Reset all scores and your current streak in this tab?'))return;state.correct=0;state.attempts=0;state.streak=0;state.best=0;state.wrongWords.clear();saveStats();renderStats();beginGame();});
   async function loadVocabulary(){
     const status=$('game');
     status.innerHTML='<div class="activity-header"><h2>Loading vocabulary…</h2></div><p class="activity-intro">Preparing your words and questions.</p>';
