@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#184D3B">
+<meta name="description" content="V-Lab Teacher Vocab Activator: select lesson words, then display six flip cards on your classroom board.">
+<title>Teacher Vocab Activator | V-Lab</title>
+<link rel="icon" type="image/png" href="./v-lab-oak.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--green:#184D3B;--dark:#143b2d;--gold:#F2C12E;--paper:#F8F7F3;--light:#EAF3EF;--line:#c9dacf;--ink:#183529;--muted:#486053;--font:'Atkinson Hyperlegible',Verdana,Tahoma,Arial,sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font);font-size:18px;line-height:1.5}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:4px solid #af7400;outline-offset:3px}
+button:disabled{cursor:not-allowed;opacity:.55}
+a{color:inherit}
+.top{background:var(--green);color:#fff;border-bottom:5px solid var(--gold)}
+.top-inner{max-width:1320px;padding:12px 27px;min-height:88px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{display:flex;align-items:center;gap:12px;font:800 29px Tahoma,Arial,sans-serif;letter-spacing:-.02em;text-decoration:none}
+.brand-icon{background:white;border-radius:15px;width:58px;height:58px;object-fit:contain;padding:3px}
+.back-link{display:inline-block;text-decoration:none;border:1px solid #96b5a5;padding:11px 18px;border-radius:12px;font-weight:700;font-size:17px;white-space:nowrap}
+.back-link:hover{background:#2b684f}
+.wrap{max-width:1320px;margin:auto;padding:33px 27px 70px}
+.intro{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:25px}
+.intro h1{font:800 clamp(31px,3vw,43px)/1.15 Tahoma,Arial,sans-serif;color:var(--green);margin:0 0 9px}
+.intro p{margin:0;color:var(--muted);max-width:920px;font-size:18px}
+.steps{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}
+.steps span{font-size:16px;background:#e4f0e8;color:#234f37;border:1px solid #c5dacc;padding:5px 12px;border-radius:80px;font-weight:700}
+.control-panel{background:white;border:1px solid var(--line);border-radius:20px;padding:26px;box-shadow:0 7px 27px #184d3b0b;margin-bottom:20px}
+.control-panel h2{font:800 23px Tahoma,Arial,sans-serif;margin:0 0 16px;color:var(--green)}
+.filters{display:grid;grid-template-columns:1fr 120px 1.3fr 1.8fr;gap:15px;align-items:end}
+label{font-weight:700;display:block;font-size:17px;margin-bottom:7px;color:#234432}
+select,input[type=text],textarea{border:2px solid #a9c3b0;border-radius:12px;width:100%;background:white;padding:11px 13px;min-height:56px;color:var(--ink);font-size:18px}
+textarea{min-height:88px;resize:vertical}
+select:disabled{background:#eef3ef}
+.lesson-meta{margin-top:20px;background:#f0f7f1;border-left:5px solid var(--gold);padding:13px 16px;border-radius:0 12px 12px 0}
+.lesson-meta p{margin:0;color:#294c34;font-size:17px}
+.lesson-meta strong{color:var(--green)}
+.workspace{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(300px,1fr);gap:20px;align-items:start}
+.panel{background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:0 7px 25px #184d3b0b}
+.panel h2{font:800 24px Tahoma,Arial,sans-serif;color:var(--green);margin:0 0 5px}
+.helper{margin:0 0 15px;color:var(--muted);font-size:17px;line-height:1.55}
+.list-group{margin:18px 0}
+.list-heading{color:#305943;font-size:16px;font-weight:700;margin:12px 0 9px}
+.word-list{display:grid;gap:9px}
+#word-options{max-height:640px;overflow-y:auto;overscroll-behavior:contain;padding-right:7px;scrollbar-color:#8fab98 #f1f6f1}
+.word-option{display:flex;gap:12px;align-items:flex-start;cursor:pointer;border:2px solid #d2e0d5;border-radius:12px;padding:12px 13px;min-height:74px;background:#fff}
+.word-option:hover{border-color:#8fae96}
+.word-option:has(input:checked){border-color:#906000;background:#fff6d8}
+.word-option input{flex:0 0 22px;width:22px;height:22px;margin:5px 0 0;accent-color:var(--green)}
+.word-copy{min-width:0;display:block;flex:1}
+.word-title{font-size:20px;font-weight:700;display:block;overflow-wrap:anywhere}
+.word-def{display:block;color:#486052;font-size:16px;line-height:1.48;margin-top:3px}
+.tier{display:inline-block;margin-left:8px;font-size:14px;font-weight:700;background:#edf4ef;color:#36644b;padding:2px 7px;border-radius:7px;vertical-align:middle}
+.tier.custom{background:#fff0b0;color:#775300}
+.helper-note{color:#5e684a;font-size:16px;line-height:1.5;margin:10px 0}
+.empty{background:#f5f8f5;border:1px dashed #c1d0c5;padding:18px;border-radius:10px;color:#3c5544}
+.extra-form{border-top:1px solid var(--line);margin-top:17px;padding-top:18px;display:grid;gap:12px}
+.extra-form .field-grid{display:grid;grid-template-columns:1fr;gap:12px}
+.extra-form small{color:#526353;font-size:15px}
+.btn{border:2px solid #a5bdaa;background:white;color:var(--green);min-height:53px;border-radius:12px;padding:10px 16px;font-size:18px;font-weight:700}
+.btn:hover:not(:disabled){filter:brightness(.96)}
+.btn.primary{background:var(--green);color:white;border-color:var(--green)}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:#243521}
+.btn-row{display:flex;gap:11px;flex-wrap:wrap;align-items:center}
+.select-status{font-size:17px;color:var(--green);font-weight:700;margin:0 0 16px}
+.selected-list{display:grid;gap:8px;margin:16px 0}
+.chosen{border:1px solid #cbdbd0;border-radius:11px;padding:10px 13px;display:flex;justify-content:space-between;gap:10px;align-items:center;background:#f7faf6;font-size:17px;font-weight:700}
+.chosen button{background:none;border:0;color:#7a3226;font-size:16px;padding:5px;font-weight:700}
+.disclaimer{font-size:16px;color:#4d6151;line-height:1.55;border-top:1px solid var(--line);padding-top:15px;margin-top:20px}
+#notice{font-size:16px;color:#7b391b;min-height:24px;line-height:1.45;margin:12px 0 0;font-weight:700}
+#board[hidden]{display:none}
+.board-shell{position:fixed;inset:0;z-index:100;background:#253a30;display:flex;align-items:center;justify-content:center;overflow:auto}
+.board-stage{width:min(100vw,calc(100dvh * 16 / 9));aspect-ratio:16 / 9;max-height:100dvh;background:#f8f7f3;border:3px solid var(--gold);border-radius:12px;display:flex;flex-direction:column;padding:clamp(10px,1.35vw,27px);box-shadow:0 12px 80px #0009;overflow:hidden;min-height:0}
+.board-header{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:0;flex:0 0 auto;padding:0 0 clamp(8px,1.1vw,17px)}
+.board-title{display:flex;gap:clamp(8px,1vw,15px);align-items:center;min-width:0}
+.board-title img{height:clamp(42px,4.4vw,65px);width:clamp(42px,4.4vw,65px);object-fit:contain}
+.board-title h2{font:800 clamp(21px,2vw,32px)/1.15 Tahoma,Arial,sans-serif;margin:0;color:var(--green)}
+.board-lesson{font-size:clamp(12px,1.1vw,18px);color:#345b41;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;max-width:50vw;font-weight:700}
+.board-buttons{display:flex;gap:8px;flex:0 0 auto}
+.board-buttons button{background:#fff;color:#194531;border:2px solid #b6cdbb;border-radius:9px;padding:clamp(5px,.65vw,10px) clamp(6px,.9vw,13px);font-size:clamp(12px,1.15vw,18px);font-weight:700;min-height:40px}
+.board-buttons .exit{background:var(--green);color:#fff;border-color:var(--green)}
+.board-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:clamp(9px,1.2vw,20px);min-height:0;flex:1 1 auto}
+.flip-card{min-width:0;min-height:0;position:relative;border:0;background:transparent;padding:0;perspective:1200px;border-radius:16px;display:block}
+.flip-inner{position:absolute;inset:0;transition:transform .5s cubic-bezier(.3,.7,.2,1);transform-style:preserve-3d;display:block}
+.flip-card.is-flipped .flip-inner{transform:rotateY(180deg)}
+.flip-face{backface-visibility:hidden;-webkit-backface-visibility:hidden;position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:clamp(12px,1.5vw,28px);border-radius:clamp(12px,1vw,18px);border:3px solid #c5d8c9;overflow:auto}
+.flip-front{background:#fff;box-shadow:0 7px 17px #16482d16}
+.flip-front:before{content:'';position:absolute;inset:0 0 auto;height:clamp(8px,.75vw,14px);background:var(--gold);border-radius:15px 15px 0 0}
+.front-word{font-size:clamp(22px,2.65vw,49px);font-weight:700;line-height:1.15;color:var(--green);text-align:center;overflow-wrap:anywhere;max-width:100%}
+.front-cue{position:absolute;bottom:clamp(8px,.8vw,15px);font-size:clamp(11px,1.05vw,17px);font-weight:700;color:#55725e}
+/* Projector-friendly flipped cards: dark print on warm light, not white on dark green.
+   The larger context sentence is intended to be readable from the back of a classroom. */
+.flip-back{background:#fffaf0;color:#142c20;border-color:#184D3B;transform:rotateY(180deg);align-items:stretch;justify-content:flex-start;gap:clamp(7px,.8vw,16px);overflow-y:auto;overscroll-behavior:contain;scrollbar-color:#779684 #fff3ce;box-shadow:inset 0 9px 0 #F2C12E}
+.flip-back>span{display:block;flex:0 0 auto}
+.flip-back>span+span{border-top:2px solid #ccb879;padding-top:clamp(7px,.65vw,13px)}
+.back-label{display:block;color:#184D3B;font-weight:700;font-size:clamp(16px,1.25vw,22px);line-height:1.2;margin-bottom:5px}
+.back-definition{display:block;font-size:clamp(20px,1.85vw,32px);line-height:1.22;font-weight:700;overflow-wrap:anywhere}
+.back-example{display:block;font-size:clamp(21px,2.05vw,35px);line-height:1.25;font-weight:700;overflow-wrap:anywhere}
+.blank-card{border:2px dashed #cad7cc;border-radius:16px;background:#eaf1e9;display:grid;place-items:center}
+.blank-card img{max-height:42%;max-width:35%;opacity:.16}
+.board-shell .flip-card:focus-visible{outline:5px solid var(--gold);outline-offset:3px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){.flip-inner{transition:none}}
+@media(max-width:950px){.filters{grid-template-columns:1fr 110px;}.filters>div:nth-child(3),.filters>div:nth-child(4){grid-column:1/-1}.workspace{grid-template-columns:1fr}}
+@media(max-width:600px){body{font-size:17px}.wrap{padding:23px 15px}.top-inner{padding:10px 15px;min-height:70px}.brand{font-size:22px}.brand-icon{width:45px;height:45px}.back-link{font-size:14px;padding:9px}.intro h1{font-size:32px}.control-panel,.panel{padding:18px}.filters{grid-template-columns:1fr}.filters>div:nth-child(3),.filters>div:nth-child(4){grid-column:auto}.board-shell{align-items:flex-start}.board-stage{aspect-ratio:auto;width:100%;max-height:none;height:100dvh;border-radius:0}.board-header{flex-wrap:wrap}.board-title{width:100%}.board-lesson{max-width:80vw}.board-grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr))}.flip-face{padding:8px}.front-word{font-size:clamp(17px,4vw,27px)}.back-definition{font-size:clamp(15px,3.3vw,22px)}.back-example{font-size:clamp(15px,3.5vw,23px)}.back-label{font-size:13px}.front-cue{font-size:11px}}
+@media print{.top,.wrap{display:none}.board-shell{position:static;background:white}.board-stage{border:0;box-shadow:none}.board-buttons{display:none}}
+</style>
+</head>
+<body>
+<header class="top"><div class="top-inner"><a href="./index.html" class="brand"><img class="brand-icon" src="./v-lab-oak.png" alt="">V-Lab</a><a href="./index.html" class="back-link">&larr; Student games</a></div></header>
+<main class="wrap">
+<section class="intro"><div><h1>Teacher Vocab Activator</h1><p>Choose your lesson, select up to six key words and display them on your classroom board. Click a card to reveal its meaning and an example in context.</p><div class="steps"><span>1 &middot; Choose a lesson</span><span>2 &middot; Select words</span><span>3 &middot; Display on board</span></div></div></section>
+<section class="control-panel" aria-labelledby="choose-heading"><h2 id="choose-heading">1. Choose your lesson</h2><div class="filters">
+<div><label for="subject">Subject</label><select id="subject"></select></div>
+<div><label for="year">Year</label><select id="year"></select></div>
+<div><label for="topic">Teaching unit / topic</label><select id="topic"></select></div>
+<div><label for="lesson">Lesson from scheme of work</label><select id="lesson"></select></div>
+</div><div class="lesson-meta" id="lesson-meta" aria-live="polite"><p>Loading lesson information&hellip;</p></div></section>
+<section class="workspace"><div class="panel"><h2>2. Choose your key words</h2><p class="helper">Tick the words you want to activate. Suggested lesson words appear first. Other approved vocabulary from the topic remains available.</p><div id="word-options" aria-live="polite"><div class="empty">Loading approved vocabulary&hellip;</div></div><p id="notice" role="status" aria-live="polite"></p></div>
+<aside class="panel"><h2>3. Display on board</h2><p class="helper">Selected words appear in a 3 &times; 2 grid for a widescreen projector.</p><p class="select-status" id="selection-count">0 of 6 words selected</p><div class="selected-list" id="selected-list"><div class="empty">Choose a word on the left to begin.</div></div><div class="btn-row"><button id="display" class="btn gold" type="button" disabled>Display board</button><button id="clear" class="btn" type="button">Clear selection</button></div>
+<form id="add-form" class="extra-form"><h2>Add a word for this lesson</h2><p class="helper">Useful for additional or spontaneous vocabulary. These entries are not saved or published.</p><div class="field-grid">
+<div><label for="custom-word">Word or phrase</label><input id="custom-word" type="text" maxlength="80" placeholder="e.g. foreshadowing" required></div>
+<div><label for="custom-meaning">Meaning</label><textarea id="custom-meaning" maxlength="280" placeholder="An accessible explanation" required></textarea></div>
+<div><label for="custom-example">Use it in context</label><textarea id="custom-example" maxlength="340" placeholder="A model sentence using the word" required></textarea></div></div>
+<button class="btn primary" type="submit">+ Add to this lesson</button><small>Use short, clear definitions and examples for the six-card board. Added words disappear on refresh and never change your Google Sheet.</small></form>
+<p class="disclaimer">This is a public display and preparation tool, not a password-protected staff portal. It only reads approved vocabulary; nothing entered here is sent to or saved in the database.</p>
+</aside></section>
+</main>
+<div id="board" class="board-shell" hidden role="dialog" aria-modal="true" aria-label="Vocab activator board">
+<section class="board-stage" id="board-stage" aria-label="Widescreen vocabulary display">
+<div class="board-header"><div class="board-title"><img src="./v-lab-oak.png" alt=""><div><h2>V-Lab &middot; Vocab Activator</h2><div class="board-lesson" id="board-lesson"></div></div></div><div class="board-buttons"><button type="button" id="reveal-all">Reveal all</button><button type="button" id="hide-all">Hide all</button><button type="button" class="exit" id="exit-board">Close &times;</button></div></div>
+<div class="board-grid" id="board-grid"></div>
+</section></div>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const normal=s=>String(s??'').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
+let WORDS=[],LESSONS=[];
+const state={subject:'',year:7,topic:'',lessonId:'',selected:new Set(),extras:[],extraIndex:0};
+const same=(a,b)=>normal(a)===normal(b);
+const lessonKey=r=>[r.Subject,Number(r.Year),r.Topic,r['Lesson(s)']].join('|');
+const currentLesson=()=>LESSONS.find(r=>lessonKey(r)===state.lessonId);
+const allSubjects=()=>[...new Set([...WORDS.map(w=>w.subject||'English'),...LESSONS.map(r=>r.Subject||'English')])].sort((a,b)=>a.localeCompare(b));
+const forTopic=()=>WORDS.filter(w=>w.subject===state.subject&&Number(w.year)===state.year&&same(w.topic,state.topic));
+const topicLessons=()=>LESSONS.filter(r=>r.Subject===state.subject&&Number(r.Year)===state.year&&same(r.Topic,state.topic));
+const customHere=()=>state.extras.filter(w=>w._lessonId===state.lessonId);
+function setOptions(select,items,value,fmt=x=>x){
+  select.innerHTML=items.map(v=>'<option value="'+esc(v)+'">'+esc(fmt(v))+'</option>').join('');
+  select.value=items.includes(value)?value:(items[0]||'');
+  return select.value;
+}
+function changeSubject(){
+  const opts=allSubjects();state.subject=setOptions($('subject'),opts,state.subject);changeYear();
+}
+function changeYear(){
+  const years=[...new Set([...WORDS.filter(w=>w.subject===state.subject).map(w=>Number(w.year)),...LESSONS.filter(r=>r.Subject===state.subject).map(r=>Number(r.Year))])].sort((a,b)=>a-b);
+  state.year=Number(setOptions($('year'),years.map(String),String(state.year),n=>'Year '+n));changeTopic();
+}
+function changeTopic(){
+  const labels=[...new Set([...LESSONS.filter(r=>r.Subject===state.subject&&Number(r.Year)===state.year).map(r=>r.Topic),...WORDS.filter(w=>w.subject===state.subject&&Number(w.year)===state.year).map(w=>w.topic)])];
+  state.topic=setOptions($('topic'),labels,state.topic);changeLesson();
+}
+function changeLesson(){
+  const rows=topicLessons();
+  if(rows.length){
+    const keys=rows.map(lessonKey);
+    state.lessonId=keys.includes(state.lessonId)?state.lessonId:keys[0];
+    $('lesson').innerHTML=rows.map(r=>`<option value="${esc(lessonKey(r))}">Lesson ${esc(r['Lesson(s)'])} · ${esc(r['Lesson focus / key question'])}</option>`).join('');
+    $('lesson').value=state.lessonId;
+  }else{
+    state.lessonId=[state.subject,state.year,state.topic,'all-topic'].join('|');
+    $('lesson').innerHTML='<option value="'+esc(state.lessonId)+'">All topic vocabulary (lesson map not yet supplied)</option>';
+  }
+  state.selected.clear();renderSelection();renderChoices();renderLessonDetails();
+}
+function renderLessonDetails(){
+  const row=currentLesson();
+  if(row){
+    $('lesson-meta').innerHTML='<p><strong>Lesson '+esc(row['Lesson(s)'])+':</strong> '+esc(row['Lesson focus / key question'])+'</p><p><strong>Scheme-of-work vocabulary:</strong> '+esc(row['Vocabulary emphasis']||'Not listed')+'</p>';
+  }else{
+    $('lesson-meta').innerHTML='<p><strong>No lesson map for this topic yet.</strong> You can still use its published vocabulary or add your own words for this session.</p>';
+  }
+}
+function lessonNumbers(s){
+  const nums=new Set();
+  for(const part of String(s??'').split(/[,;]+/)){
+    const m=part.match(/(\d+)\s*[-–—]\s*(\d+)/);
+    if(m){let lo=Number(m[1]),hi=Number(m[2]);if(hi>=lo&&hi-lo<=50){for(let n=lo;n<=hi;n++)nums.add(n);}continue;}
+    const s=part.match(/\d+/);if(s)nums.add(Number(s[0]));
+  }
+  return nums;
+}
+function relevance(w,row){
+  if(!row)return 0;
+  let score=0;
+  const emph=String(row['Vocabulary emphasis']||'').split(';').map(normal).filter(Boolean);
+  if(emph.includes(normal(w.word)))score+=6;
+  const needs=lessonNumbers(row['Lesson(s)']),links=lessonNumbers(w.lesson_links);
+  if([...needs].some(n=>links.has(n)))score+=2;
+  return score;
+}
+function eligibleWords(){
+  const row=currentLesson();
+  const base=forTopic().map(w=>({...w,_score:relevance(w,row)})).sort((a,b)=>b._score-a._score||String(a.word).localeCompare(String(b.word)));
+  return [...base,...customHere().map(w=>({...w,_score:9}))];
+}
+function wordById(id){return eligibleWords().find(w=>String(w.id)===String(id));}
+function renderChoices(){
+  const list=eligibleWords(),core=list.filter(w=>w._score>0),other=list.filter(w=>!w._score);
+  const draw=(ws)=>`<div class="word-list">${ws.map(w=>`<label class="word-option"><input type="checkbox" data-word-id="${esc(w.id)}" ${state.selected.has(String(w.id))?'checked':''}><span class="word-copy"><span class="word-title">${esc(w.word)}<span class="tier ${w._custom?'custom':''}">${w._custom?'Added by you':'Tier '+esc(w.tier||'?')}</span></span><span class="word-def">${esc(w.definition)}</span></span></label>`).join('')}</div>`;
+  let html='';
+  if(core.length)html+='<div class="list-group"><h3 class="list-heading">Suggested for this lesson</h3>'+draw(core)+'</div>';
+  if(other.length)html+='<div class="list-group"><h3 class="list-heading">Other approved words from this topic</h3>'+draw(other)+'</div>';
+  if(!list.length)html='<div class="empty">No approved words have been published for this topic yet. Add your own words on the right for this lesson, or choose another topic.</div>';
+  const row=currentLesson();
+  if(row){
+    const wanted=String(row['Vocabulary emphasis']||'').split(';').map(s=>s.trim()).filter(Boolean);
+    const unmatched=wanted.filter(v=>!list.some(w=>normal(w.word)===normal(v)));
+    if(unmatched.length)html+='<p class="helper-note"><strong>Also mentioned in the scheme of work:</strong> '+esc(unmatched.join(' · '))+'. These are not in the approved word bank yet; you can add them temporarily.</p>';
+  }
+  $('word-options').innerHTML=html;
+  $('word-options').querySelectorAll('input[data-word-id]').forEach(el=>el.addEventListener('change',()=>{
+    if(el.checked&&state.selected.size>=6){el.checked=false;note('Select a maximum of six words. Untick one before adding another.');return;}
+    if(el.checked)state.selected.add(el.dataset.wordId);else state.selected.delete(el.dataset.wordId);
+    note('');renderSelection();
+  }));
+}
+function note(text){$('notice').textContent=text;}
+function renderSelection(){
+  // Remove unavailable IDs after changing lessons.
+  for(const id of [...state.selected])if(!wordById(id))state.selected.delete(id);
+  $('selection-count').textContent=state.selected.size+' of 6 words selected';
+  $('display').disabled=state.selected.size===0;
+  $('display').textContent='Display board'+(state.selected.size?' ('+state.selected.size+'/6)':'');
+  const selected=[...state.selected].map(wordById).filter(Boolean);
+  $('selected-list').innerHTML=selected.length?selected.map(w=>'<div class="chosen"><span>'+esc(w.word)+'</span><button type="button" data-remove="'+esc(w.id)+'" aria-label="Remove '+esc(w.word)+'">Remove</button></div>').join(''):'<div class="empty">Choose a word on the left to begin.</div>';
+  $('selected-list').querySelectorAll('[data-remove]').forEach(b=>b.addEventListener('click',()=>{state.selected.delete(b.dataset.remove);renderSelection();renderChoices();}));
+}
+$('subject').addEventListener('change',e=>{state.subject=e.target.value;changeYear();});
+$('year').addEventListener('change',e=>{state.year=Number(e.target.value);changeTopic();});
+$('topic').addEventListener('change',e=>{state.topic=e.target.value;changeLesson();});
+$('lesson').addEventListener('change',e=>{state.lessonId=e.target.value;state.selected.clear();renderSelection();renderChoices();renderLessonDetails();});
+$('clear').addEventListener('click',()=>{state.selected.clear();renderSelection();renderChoices();note('Selection cleared.');});
+$('add-form').addEventListener('submit',e=>{
+  e.preventDefault();
+  const word=$('custom-word').value.trim(),definition=$('custom-meaning').value.trim(),model=$('custom-example').value.trim();
+  if(!word||!definition||!model)return;
+  const existing=eligibleWords().some(w=>same(w.word,word));
+  if(existing){note('This word is already in the list. Tick its checkbox instead.');return;}
+  const item={id:'teacher-session-'+(++state.extraIndex),word,definition,model,subject:state.subject,year:state.year,topic:state.topic,_lessonId:state.lessonId,_custom:true};
+  state.extras.push(item);
+  if(state.selected.size<6)state.selected.add(item.id);
+  $('add-form').reset();renderChoices();renderSelection();
+  note(state.selected.has(item.id)?'Added and selected. This word is only available during this session.':'Added to the lesson list. Untick another word to select it.');
+  $('custom-word').focus();
+});
+function openBoard(){
+  const words=[...state.selected].map(wordById).filter(Boolean).slice(0,6);
+  if(!words.length){note('Choose at least one word first.');return;}
+  const row=currentLesson();
+  $('board-lesson').textContent=state.subject+' · Year '+state.year+' · '+state.topic+(row?' · Lesson '+row['Lesson(s)']:'');
+  const cards=words.map((w,i)=>`<button type="button" class="flip-card" data-flip="${i}" aria-pressed="false" aria-label="${esc(w.word)}. Reveal meaning and example."><span class="flip-inner"><span class="flip-face flip-front"><span class="front-word">${esc(w.word)}</span><span class="front-cue">Select to reveal &rarr;</span></span><span class="flip-face flip-back"><span><span class="back-label">Meaning</span><span class="back-definition">${esc(w.definition)}</span></span><span><span class="back-label">In context</span><span class="back-example">${esc(w.model||w.correct||'No example supplied.')}</span></span></span></span></button>`);
+  while(cards.length<6)cards.push('<div class="blank-card" aria-hidden="true"><img src="./v-lab-oak.png" alt=""></div>');
+  $('board-grid').innerHTML=cards.join('');
+  $('board').hidden=false;document.body.style.overflow='hidden';
+  $('board-grid').querySelectorAll('[data-flip]').forEach(btn=>btn.addEventListener('click',()=>{
+    btn.classList.toggle('is-flipped');const active=btn.classList.contains('is-flipped');btn.setAttribute('aria-pressed',String(active));btn.setAttribute('aria-label',(active?'Hide meaning for ':'Reveal meaning for ')+words[Number(btn.dataset.flip)].word);
+  }));
+  $('exit-board').focus();
+}
+function closeBoard(){
+  $('board').hidden=true;document.body.style.overflow='';$('display').focus();
+}
+$('display').addEventListener('click',openBoard);
+$('exit-board').addEventListener('click',closeBoard);
+$('reveal-all').addEventListener('click',()=>{$('board-grid').querySelectorAll('[data-flip]').forEach(b=>{b.classList.add('is-flipped');b.setAttribute('aria-pressed','true');});});
+$('hide-all').addEventListener('click',()=>{$('board-grid').querySelectorAll('[data-flip]').forEach(b=>{b.classList.remove('is-flipped');b.setAttribute('aria-pressed','false');});});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('board').hidden)closeBoard();});
+async function init(){
+  try{
+    const [wordResponse,lessonResponse]=await Promise.all([fetch('./vocabulary.json',{cache:'no-cache'}),fetch('./lesson_map.json',{cache:'no-cache'})]);
+    if(!wordResponse.ok)throw new Error('The approved vocabulary could not be loaded.');
+    const wordData=await wordResponse.json();
+    WORDS=(Array.isArray(wordData.words)?wordData.words:[]).map(w=>({...w,subject:String(w.subject||'English')}));
+    if(lessonResponse.ok){const map=await lessonResponse.json();LESSONS=(Array.isArray(map.sow)?map.sow:[]).map(r=>({...r,Subject:String(r.Subject||'English')}));}
+    changeSubject();
+  }catch(error){$('word-options').innerHTML='<div class="empty">Unable to load the published vocabulary. Reload the page or check that vocabulary.json and lesson_map.json are available alongside teacher.html.</div>';note(error.message||String(error));}
+}
+init();
+</script>
+</body>
+</html>
