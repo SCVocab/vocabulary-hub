@@ -1,0 +1,30 @@
+V-LAB: CLASSROOM ACTIVATOR + WHY V-LAB PAGE
+
+Upload these THREE files to the root (main branch) of your existing GitHub repository:
+  index.html
+  teacher.html
+  why-vlab.html
+
+1. Extract this ZIP onto your computer. Do NOT upload the ZIP itself.
+2. Go to https://github.com/SCVocab/vocabulary-hub/upload/main
+3. Drag the three .html files into the GitHub upload area.
+4. Commit changes to the main branch.
+5. Once GitHub Pages is updated, open:
+   https://scvocab.github.io/vocabulary-hub/
+   https://scvocab.github.io/vocabulary-hub/teacher.html
+   https://scvocab.github.io/vocabulary-hub/why-vlab.html
+
+No need to regenerate vocabulary.json or lesson_map.json.
+The existing logo v-lab-oak.png is reused automatically.
+
+NEW IN THIS UPDATE
+- Teacher Activator: 1 red / 2 blue / 3 grey / 4 white / 5 yellow / 6 green.
+- Large visible numbers, including on flipped cards.
+- Six-step Say / Explain / Explore / Model / Use / Revisit ribbon.
+- Shared words retain definitions labelled by subject; the larger Compare subjects
+  view continues to show both contexts and example sentences.
+- why-vlab.html: six expandable student cards, teacher research toggle and links.
+- Student website and teacher page navigation to Why V-Lab?
+
+Teacher tip: ask pupils to raise the colour or number corresponding to a word
+they feel ready to explain; use individual follow-up and whole-class checks too.

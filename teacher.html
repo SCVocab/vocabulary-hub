@@ -150,10 +150,47 @@ select:disabled{background:#eef3ef}
 @media(max-width:950px){.filters{grid-template-columns:1fr 110px;}.filters>div:nth-child(3),.filters>div:nth-child(4){grid-column:1/-1}.workspace{grid-template-columns:1fr}}
 @media(max-width:600px){.compare-columns{grid-template-columns:1fr}.compare-column{padding:13px}.compare-column .compare-def{font-size:20px}.compare-column .compare-example{font-size:18px}.compare-title{align-items:center}.compare-title h3{font-size:25px}body{font-size:17px}.wrap{padding:23px 15px}.top-inner{padding:10px 15px;min-height:70px}.brand{font-size:22px}.brand-icon{width:45px;height:45px}.back-link{font-size:14px;padding:9px}.intro h1{font-size:32px}.control-panel,.panel{padding:18px}.filters{grid-template-columns:1fr}.filters>div:nth-child(3),.filters>div:nth-child(4){grid-column:auto}.board-shell{align-items:flex-start}.board-stage{aspect-ratio:auto;width:100%;max-height:none;height:100dvh;border-radius:0}.board-header{flex-wrap:wrap}.board-title{width:100%}.board-lesson{max-width:80vw}.board-grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr))}.flip-face{padding:8px}.front-word{font-size:clamp(17px,4vw,27px)}.back-definition{font-size:clamp(15px,3.3vw,22px)}.back-example{font-size:clamp(15px,3.5vw,23px)}.back-label{font-size:13px}.front-cue{font-size:11px}}
 @media print{.top,.wrap{display:none}.board-shell{position:static;background:white}.board-stage{border:0;box-shadow:none}.board-buttons{display:none}}
+
+/* V-Lab 2027: numbered choices, projector-safe coloured cards, teaching ribbon */
+.top-nav{display:flex;align-items:center;justify-content:flex-end;gap:10px;flex-wrap:wrap}
+.top-nav .back-link{font-size:15px;padding:9px 12px}
+.colour-instruction{border-left:5px solid var(--gold);border-radius:0 9px 9px 0;background:#fdf7e8;color:#273e2c;font-size:16px;padding:11px 13px;margin:0 0 15px;line-height:1.45}
+.chosen-word{display:flex;align-items:center;gap:11px;min-width:0;overflow-wrap:anywhere}
+.chosen-number{flex:0 0 34px;width:34px;height:34px;border:2px solid var(--tone-border);background:var(--tone);border-radius:9px;display:grid;place-items:center;color:#193125;font-size:20px;font-weight:900;line-height:1}
+.flip-card.shade-red,.chosen-number.shade-red{--tone:#f2c6c6;--tone-border:#af5555;--badge:#873332;--backtone:#fff0ef}
+.flip-card.shade-blue,.chosen-number.shade-blue{--tone:#cbdff5;--tone-border:#4175ae;--badge:#205b8c;--backtone:#eef6ff}
+.flip-card.shade-grey,.chosen-number.shade-grey{--tone:#d9dfe3;--tone-border:#687780;--badge:#49535e;--backtone:#f3f5f6}
+.flip-card.shade-white,.chosen-number.shade-white{--tone:#ffffff;--tone-border:#7f948d;--badge:#34473b;--backtone:#fffefa}
+.flip-card.shade-yellow,.chosen-number.shade-yellow{--tone:#f8e1a0;--tone-border:#a78124;--badge:#70510c;--backtone:#fff8df}
+.flip-card.shade-green,.chosen-number.shade-green{--tone:#cbe6d1;--tone-border:#4b9060;--badge:#24623b;--backtone:#eefaf0}
+.flip-card .flip-front{background:var(--tone);border-color:var(--tone-border);box-shadow:0 5px 14px #182c2320}
+.flip-card .flip-front::before{background:var(--tone-border);height:7px}
+.flip-card .flip-back,.flip-card .flip-back.cross-view{background:var(--backtone);border-color:var(--tone-border);box-shadow:inset 0 7px 0 var(--tone-border)}
+.flip-card .front-word{color:#152c22;margin-top:clamp(8px,1.1vw,18px);padding:0 3px}
+.flip-card .card-number{position:absolute;z-index:2;top:clamp(10px,1vw,17px);left:clamp(10px,1vw,17px);width:clamp(40px,3.65vw,55px);height:clamp(40px,3.65vw,55px);border-radius:12px;display:grid;place-items:center;background:var(--badge);color:#fff;font:900 clamp(24px,2.6vw,37px)/1 Tahoma,Arial,sans-serif;box-shadow:0 2px 5px #0002}
+.flip-card .flip-back{padding-top:clamp(62px,5.1vw,83px)}
+/* Fit both subject definitions on the card; the compare panel holds longer models. */
+.flip-card .flip-back.cross-view{gap:clamp(3px,.4vw,7px);padding-top:clamp(61px,4.8vw,74px)}
+.flip-card .flip-back.cross-view .subject-use{padding-bottom:clamp(3px,.35vw,7px)}
+.flip-card .flip-back.cross-view .subject-use+.subject-use{padding-top:clamp(4px,.4vw,8px);border-top-width:2px}
+.flip-card .flip-back.cross-view .subject-use .back-definition{font-size:clamp(19px,1.52vw,26px);line-height:1.19}
+.flip-card .flip-back.cross-view .subject-use .back-label{font-size:clamp(14px,1.18vw,19px);margin-bottom:4px}
+.flip-card .flip-back .card-number{top:clamp(9px,.8vw,15px)}
+.flip-card .front-cross{top:clamp(10px,1vw,17px);right:clamp(9px,1vw,15px);left:clamp(63px,5.2vw,86px);max-width:none;background:#fffef7;color:#3e3723;border:1px solid #ae9355;padding:4px 7px;font-size:clamp(10px,.95vw,15px);line-height:1.2}
+.flip-card .front-cue{color:#203b2b;font-size:clamp(12px,1.08vw,17px);font-weight:800;bottom:clamp(8px,.9vw,17px)}
+.teaching-ribbon{background:#eaf3ea;border:1px solid #9dbbaa;border-radius:11px;display:flex;align-items:center;gap:clamp(3px,.6vw,9px);padding:5px clamp(6px,.8vw,12px);margin-bottom:6px;min-height:38px;flex:0 0 auto}
+.teaching-ribbon>span{flex:1;min-width:0;display:flex;align-items:center;justify-content:center;gap:clamp(3px,.43vw,7px);color:#183c2b;font-size:clamp(10px,1.05vw,17px);font-weight:850;white-space:nowrap;line-height:1.12}
+.teaching-ribbon>span b{display:grid;place-items:center;flex:0 0 clamp(19px,1.55vw,26px);width:clamp(19px,1.55vw,26px);height:clamp(19px,1.55vw,26px);background:#184D3B;color:#fff;border-radius:50%;font-size:clamp(10px,.9vw,14px)}
+.teaching-ribbon>.ribbon-lead{flex:1.4;font-weight:850;color:#174733;border-right:2px solid #abc8b4;justify-content:flex-start;padding-right:5px}
+.board-prompt{font-size:clamp(12px,1.08vw,18px);font-weight:700;color:#264935;text-align:center;line-height:1.2;margin:0 0 9px;flex:0 0 auto}
+.board-prompt strong{font-weight:900}
+@media(max-width:950px){.teaching-ribbon{flex-wrap:wrap;justify-content:center}.teaching-ribbon>.ribbon-lead{display:none}.teaching-ribbon>span{flex:0 1 28%;font-size:12px}.top-nav .back-link{font-size:13px}}
+@media(max-width:600px){.top-nav{gap:6px}.top-nav .back-link{padding:7px 8px;font-size:11px}.teaching-ribbon{gap:5px;padding:5px}.teaching-ribbon>span{flex:0 1 29%;font-size:11px}.board-prompt{font-size:12px;margin-bottom:5px}.flip-card .card-number{width:34px;height:34px;border-radius:8px;font-size:21px;top:7px;left:7px}.flip-card .flip-back{padding-top:50px}.flip-card .front-cross{left:48px;top:7px;right:6px;font-size:10px}.flip-card .front-word{font-size:clamp(15px,4vw,27px)}.flip-card .front-cue{font-size:10px}.colour-instruction{font-size:15px}}
+@media print{.teaching-ribbon,.board-prompt{display:flex}.board-prompt{display:block}}
 </style>
 </head>
 <body>
-<header class="top"><div class="top-inner"><a href="./index.html" class="brand"><img class="brand-icon" src="./v-lab-oak.png" alt="">V-Lab</a><a href="./index.html" class="back-link">&larr; Student games</a></div></header>
+<header class="top"><div class="top-inner"><a href="./index.html" class="brand"><img class="brand-icon" src="./v-lab-oak.png" alt="">V-Lab</a><nav class="top-nav" aria-label="V-Lab pages"><a href="./why-vlab.html?view=teachers" class="back-link">Why V-Lab? &middot; Research</a><a href="./index.html" class="back-link">&larr; Student games</a></nav></div></header>
 <main class="wrap">
 <section class="intro"><div><h1>Teacher Vocab Activator</h1><p>Choose your lesson, select up to six key words and display them on your classroom board. Click a card to reveal its meaning and an example in context.</p><div class="steps"><span>1 &middot; Choose a lesson</span><span>2 &middot; Select words</span><span>3 &middot; Display on board</span></div></div></section>
 <section class="control-panel" aria-labelledby="choose-heading"><h2 id="choose-heading">1. Choose your lesson</h2><div class="filters">
@@ -163,7 +200,7 @@ select:disabled{background:#eef3ef}
 <div><label for="lesson">Lesson from scheme of work</label><select id="lesson"></select></div>
 </div><div class="lesson-meta" id="lesson-meta" aria-live="polite"><p>Loading lesson information&hellip;</p></div></section>
 <section class="workspace"><div class="panel"><h2>2. Choose your key words</h2><p class="helper">Tick the words you want to activate. Suggested lesson words appear first. Other approved vocabulary from the topic remains available.</p><div id="word-options" aria-live="polite"><div class="empty">Loading approved vocabulary&hellip;</div></div><p id="notice" role="status" aria-live="polite"></p></div>
-<aside class="panel"><h2>3. Display on board</h2><p class="helper">Selected words appear in a 3 &times; 2 grid for a widescreen projector.</p><p class="select-status" id="selection-count">0 of 6 words selected</p><div class="selected-list" id="selected-list"><div class="empty">Choose a word on the left to begin.</div></div><div class="btn-row"><button id="display" class="btn gold" type="button" disabled>Display board</button><button id="clear" class="btn" type="button">Clear selection</button></div>
+<aside class="panel"><h2>3. Display on board</h2><p class="helper">Selected words appear in a 3 &times; 2 grid for a widescreen projector. The board numbers them 1–6 and gives each a different colour: red, blue, grey, white, yellow and green.</p><p class="colour-instruction">Ask pupils to <strong>raise the colour or number</strong> of the word they would like to explain. They choose their challenge; you invite them to explain before flipping.</p><p class="select-status" id="selection-count">0 of 6 words selected</p><div class="selected-list" id="selected-list"><div class="empty">Choose a word on the left to begin.</div></div><div class="btn-row"><button id="display" class="btn gold" type="button" disabled>Display board</button><button id="clear" class="btn" type="button">Clear selection</button></div>
 <form id="add-form" class="extra-form"><h2>Add a word for this lesson</h2><p class="helper">Useful for additional or spontaneous vocabulary. These entries are not saved or published.</p><div class="field-grid">
 <div><label for="custom-word">Word or phrase</label><input id="custom-word" type="text" maxlength="80" placeholder="e.g. foreshadowing" required></div>
 <div><label for="custom-meaning">Meaning</label><textarea id="custom-meaning" maxlength="280" placeholder="An accessible explanation" required></textarea></div>
@@ -182,6 +219,16 @@ select:disabled{background:#eef3ef}
 <div id="board" class="board-shell" hidden role="dialog" aria-modal="true" aria-label="Vocab activator board">
 <section class="board-stage" id="board-stage" aria-label="Widescreen vocabulary display">
 <div class="board-header"><div class="board-title"><img src="./v-lab-oak.png" alt=""><div><h2>V-Lab &middot; Vocab Activator</h2><div class="board-lesson" id="board-lesson"></div></div></div><div class="board-buttons"><button type="button" id="compare-subjects" class="compare" aria-pressed="false" hidden>Compare subjects</button><button type="button" id="next-shared" class="compare" hidden>Next shared word &rarr;</button><button type="button" id="reveal-all">Reveal all</button><button type="button" id="hide-all">Hide all</button><button type="button" class="exit" id="exit-board">Close &times;</button></div></div>
+<div class="teaching-ribbon" id="teaching-ribbon" aria-label="Six steps for explicitly teaching vocabulary">
+  <span class="ribbon-lead">Teach the word</span>
+  <span title="Say the word and practise pronouncing it."><b>1</b> Say</span>
+  <span title="Reveal a short, accessible definition."><b>2</b> Explain</span>
+  <span title="Discuss any useful roots, word families or meanings in other subjects."><b>3</b> Explore</span>
+  <span title="Read the example aloud and discuss how the word is used."><b>4</b> Model</span>
+  <span title="Invite a pupil to explain the word or create their own sentence."><b>5</b> Use</span>
+  <span title="Come back to the word in a later lesson."><b>6</b> Revisit</span>
+</div>
+<p class="board-prompt" id="board-prompt">Your choice: hold up a <strong>colour or number</strong> for the word you can explain. Be ready to say what it means.</p>
 <div class="board-grid" id="board-grid"></div><section class="compare-panel" id="compare-panel" hidden aria-live="polite"><header class="compare-title"><h3 id="compare-word"></h3><span id="compare-count"></span></header><div class="compare-columns" id="compare-columns"></div></section>
 </section></div>
 <script>
@@ -288,7 +335,7 @@ function renderSelection(){
   $('display').disabled=state.selected.size===0;
   $('display').textContent='Display board'+(state.selected.size?' ('+state.selected.size+'/6)':'');
   const selected=[...state.selected].map(wordById).filter(Boolean);
-  $('selected-list').innerHTML=selected.length?selected.map(w=>'<div class="chosen"><span>'+esc(w.word)+'</span><button type="button" data-remove="'+esc(w.id)+'" aria-label="Remove '+esc(w.word)+'">Remove</button></div>').join(''):'<div class="empty">Choose a word on the left to begin.</div>';
+  $('selected-list').innerHTML=selected.length?selected.map((w,i)=>'<div class="chosen"><span class="chosen-word"><b class="chosen-number '+CARD_CHOICES[i].className+'">'+(i+1)+'</b> '+esc(w.word)+'</span><button type="button" data-remove="'+esc(w.id)+'" aria-label="Remove '+esc(w.word)+'">Remove</button></div>').join(''):'<div class="empty">Choose a word on the left to begin.</div>';
   $('selected-list').querySelectorAll('[data-remove]').forEach(b=>b.addEventListener('click',()=>{state.selected.delete(b.dataset.remove);renderSelection();renderChoices();}));
 }
 $('subject').addEventListener('change',e=>{state.subject=e.target.value;changeYear();});
@@ -312,6 +359,15 @@ $('add-form').addEventListener('submit',e=>{
 // Shared words can have genuinely different subject meanings. Never overwrite one
 // subject's definition with another: keep both visible and clearly attributed.
 // Shared words can have genuinely different meanings in different subjects.
+const CARD_CHOICES=[
+  {name:'Red',className:'shade-red'},
+  {name:'Blue',className:'shade-blue'},
+  {name:'Grey',className:'shade-grey'},
+  {name:'White',className:'shade-white'},
+  {name:'Yellow',className:'shade-yellow'},
+  {name:'Green',className:'shade-green'}
+];
+const cardBadge=(i)=>'<b class="card-number" aria-hidden="true">'+(i+1)+'</b>';
 let activeBoardWords=[],compareMode=false,compareWordIndex=0;
 function findCrossSubjectLinks(words){
   const groups=new Map();
@@ -352,6 +408,8 @@ function changeBoardMeaning(){
   button.setAttribute('aria-pressed',String(compareMode));
   button.textContent=compareMode?'Return to six-word board':'Compare subjects';
   $('board-grid').hidden=compareMode;
+  $('teaching-ribbon').hidden=compareMode;
+  $('board-prompt').hidden=compareMode;
   $('compare-panel').hidden=!compareMode;
   $('reveal-all').hidden=compareMode;
   $('hide-all').hidden=compareMode;
@@ -361,7 +419,7 @@ function changeBoardMeaning(){
     const back=card.querySelector('.flip-back');
     // The standard flipped card shows the current lesson's definition and
     // the other subjects' definitions, each explicitly named.
-    let html=subjectContent(w.subject,w.definition,w.model||w.correct,false,true);
+    let html=cardBadge(i)+subjectContent(w.subject,w.definition,w.model||w.correct,false,other.length===0);
     for(const linked of other)html+=subjectContent(linked.subject,linked.definition,linked.model||'',true,false);
     back.innerHTML=html;
     back.classList.toggle('cross-view',other.length>0);
@@ -376,13 +434,17 @@ function openBoard(){
   if(!words.length){note('Choose at least one word first.');return;}
   const row=currentLesson();
   $('board-lesson').textContent=state.subject+' · Year '+state.year+' · '+state.topic+(row?' · Lesson '+row['Lesson(s)']:'');
-  const cards=words.map((w,i)=>{const other=Array.isArray(w.other_subject_uses)?w.other_subject_uses:[];return `<button type="button" class="flip-card" data-flip="${i}" aria-pressed="false" aria-label="${esc(w.word)}. Reveal meaning and example."><span class="flip-inner"><span class="flip-face flip-front">${other.length?'<span class="front-cross">Also in '+esc([...new Set(other.map(o=>o.subject))].join(' / '))+'</span>':''}<span class="front-word">${esc(w.word)}</span><span class="front-cue">Select to reveal &rarr;</span></span><span class="flip-face flip-back"><span><span class="back-label">Meaning in ${esc(w.subject)}</span><span class="back-definition">${esc(w.definition)}</span></span><span><span class="back-label">In context</span><span class="back-example">${esc(w.model||w.correct||'No example supplied.')}</span></span></span></span></button>`;});
+  const cards=words.map((w,i)=>{
+    const other=Array.isArray(w.other_subject_uses)?w.other_subject_uses:[];
+    const colour=CARD_CHOICES[i];
+    return `<button type="button" class="flip-card ${colour.className}" data-flip="${i}" aria-pressed="false" aria-label="${colour.name}, number ${i+1}: ${esc(w.word)}. Reveal meaning and example."><span class="flip-inner"><span class="flip-face flip-front">${cardBadge(i)}${other.length?'<span class="front-cross">Also in '+esc([...new Set(other.map(o=>o.subject))].join(' / '))+'</span>':''}<span class="front-word">${esc(w.word)}</span><span class="front-cue">Choose this colour or number</span></span><span class="flip-face flip-back">${cardBadge(i)}<span><span class="back-label">Meaning in ${esc(w.subject)}</span><span class="back-definition">${esc(w.definition)}</span></span><span><span class="back-label">In context</span><span class="back-example">${esc(w.model||w.correct||'No example supplied.')}</span></span></span></span></button>`;
+  });
   while(cards.length<6)cards.push('<div class="blank-card" aria-hidden="true"><img src="./v-lab-oak.png" alt=""></div>');
   $('board-grid').innerHTML=cards.join('');
   activeBoardWords=words;compareMode=false;compareWordIndex=0;changeBoardMeaning();
   $('board').hidden=false;document.body.style.overflow='hidden';
   $('board-grid').querySelectorAll('[data-flip]').forEach(btn=>btn.addEventListener('click',()=>{
-    btn.classList.toggle('is-flipped');const active=btn.classList.contains('is-flipped');btn.setAttribute('aria-pressed',String(active));btn.setAttribute('aria-label',(active?'Hide meaning for ':'Reveal meaning for ')+words[Number(btn.dataset.flip)].word);
+    btn.classList.toggle('is-flipped');const active=btn.classList.contains('is-flipped');btn.setAttribute('aria-pressed',String(active));btn.setAttribute('aria-label',(active?'Hide meaning for ':'Reveal meaning for ')+CARD_CHOICES[Number(btn.dataset.flip)].name+' number '+(Number(btn.dataset.flip)+1)+': '+words[Number(btn.dataset.flip)].word);
   }));
   $('exit-board').focus();
 }
