@@ -187,12 +187,45 @@ select:disabled{background:#eef3ef}
 @media(max-width:950px){.teaching-ribbon{flex-wrap:wrap;justify-content:center}.teaching-ribbon>.ribbon-lead{display:none}.teaching-ribbon>span{flex:0 1 28%;font-size:12px}.top-nav .back-link{font-size:13px}}
 @media(max-width:600px){.top-nav{gap:6px}.top-nav .back-link{padding:7px 8px;font-size:11px}.teaching-ribbon{gap:5px;padding:5px}.teaching-ribbon>span{flex:0 1 29%;font-size:11px}.board-prompt{font-size:12px;margin-bottom:5px}.flip-card .card-number{width:34px;height:34px;border-radius:8px;font-size:21px;top:7px;left:7px}.flip-card .flip-back{padding-top:50px}.flip-card .front-cross{left:48px;top:7px;right:6px;font-size:10px}.flip-card .front-word{font-size:clamp(15px,4vw,27px)}.flip-card .front-cue{font-size:10px}.colour-instruction{font-size:15px}}
 @media print{.teaching-ribbon,.board-prompt{display:flex}.board-prompt{display:block}}
+
+/* Teacher guide: legible from the setup page and accessible over the full-screen board. */
+.guide-launch{white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:47px;padding:8px 16px;background:#fff;color:var(--green);border:2px solid var(--green);border-radius:12px;font-size:17px;font-weight:800}
+.guide-launch:hover{background:#e6f0e9}
+.guide-intro-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:15px}
+.guide-overlay[hidden]{display:none!important}
+.guide-overlay{position:fixed;inset:0;z-index:300;background:#142a22d9;display:flex;justify-content:center;align-items:center;padding:clamp(10px,3vw,36px)}
+.guide-dialog{width:min(940px,100%);max-height:calc(100dvh - 24px);overflow-y:auto;overscroll-behavior:contain;background:#fbfcf9;border:4px solid var(--gold);border-radius:20px;box-shadow:0 25px 90px #071c1699}
+.guide-top{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:18px 24px;background:var(--green);color:#fff;position:sticky;top:0;z-index:2}
+.guide-top h2{margin:0;font:800 clamp(22px,2.4vw,30px)/1.2 Tahoma,Arial,sans-serif;color:#fff}
+.guide-close{border:2px solid white;background:#fff;color:var(--green);padding:8px 15px;border-radius:10px;font-weight:800;min-height:43px}
+.guide-content{padding:clamp(16px,2.5vw,28px);font-size:17px;line-height:1.48}
+.guide-content p{margin:0 0 13px}
+.guide-subtitle{font-weight:800;color:var(--green);font-size:20px;margin:17px 0 10px}
+.guide-standfirst{font-size:19px;font-weight:700;color:#28503a}
+.guide-highlight{background:#eaf3ed;border-left:6px solid #1c5c41;padding:13px 16px;border-radius:0 10px 10px 0;margin:13px 0}
+.guide-colour-row{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:13px 0 18px}
+.guide-colour{border:2px solid #6b806f;min-height:68px;padding:7px 3px;border-radius:11px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;background:var(--choice-bg);color:var(--choice-ink,#132a22);font-weight:800;font-size:14px;text-align:center}
+.guide-colour strong{font:900 27px/1 Tahoma,Arial,sans-serif}
+.guide-sequence{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.guide-sequence li{border:1px solid #c9dace;border-radius:12px;background:white;padding:12px 13px;min-width:0}
+.guide-sequence li strong{color:#1a5139;display:block;margin-bottom:3px;font-size:17px}
+.guide-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.guide-steps li{border:1px solid #ccdace;border-radius:11px;padding:10px;background:#f0f6f0;font-size:15px;line-height:1.35}
+.guide-steps li strong{display:block;color:#154c34;font-size:16px}
+.guide-tip{background:#fff7df;border:1px solid #e3c36b;border-radius:12px;padding:13px 16px;margin-top:17px;color:#4a3b22}
+.guide-bottom{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap;margin-top:17px;font-size:16px}
+.guide-bottom a{color:#165b3b;font-weight:800;text-underline-offset:4px}
+.board-buttons .board-guide{background:#e8f0e9;border-color:#8cad96}
+.guide-close{white-space:nowrap}
+@media(max-width:650px){.board-header{gap:4px}.board-title img{display:none}.board-title h2{font-size:clamp(12px,3vw,17px)}.board-lesson{display:none}.board-buttons{gap:3px;flex-wrap:wrap;justify-content:flex-end}.board-buttons button{padding:3px 5px;font-size:11px;min-height:28px}}
+@media(max-width:760px){.guide-sequence{grid-template-columns:1fr}.guide-steps{grid-template-columns:repeat(2,minmax(0,1fr))}.guide-content{font-size:16px}.guide-colour{font-size:11px;min-height:56px}.guide-colour strong{font-size:23px}}
+@media(max-width:460px){.guide-colour-row{grid-template-columns:repeat(3,minmax(0,1fr))}.guide-steps{grid-template-columns:1fr}.guide-top{padding:11px 14px}.guide-close{padding:6px 8px}.guide-launch{font-size:15px}}
 </style>
 </head>
 <body>
 <header class="top"><div class="top-inner"><a href="./index.html" class="brand"><img class="brand-icon" src="./v-lab-oak.png" alt="">V-Lab</a><nav class="top-nav" aria-label="V-Lab pages"><a href="./why-vlab.html?view=teachers" class="back-link">Why V-Lab? &middot; Research</a><a href="./index.html" class="back-link">&larr; Student games</a></nav></div></header>
 <main class="wrap">
-<section class="intro"><div><h1>Teacher Vocab Activator</h1><p>Choose your lesson, select up to six key words and display them on your classroom board. Click a card to reveal its meaning and an example in context.</p><div class="steps"><span>1 &middot; Choose a lesson</span><span>2 &middot; Select words</span><span>3 &middot; Display on board</span></div></div></section>
+<section class="intro"><div><h1>Teacher Vocab Activator</h1><p>Choose your lesson, select up to six key words and display them on your classroom board. Click a card to reveal its meaning and an example in context.</p><div class="steps"><span>1 &middot; Choose a lesson</span><span>2 &middot; Select words</span><span>3 &middot; Display on board</span></div><div class="guide-intro-actions"><button type="button" class="guide-launch" data-open-guide aria-haspopup="dialog">? Teacher guide: how to run the activity</button></div></div></section>
 <section class="control-panel" aria-labelledby="choose-heading"><h2 id="choose-heading">1. Choose your lesson</h2><div class="filters">
 <div><label for="subject">Subject</label><select id="subject"></select></div>
 <div><label for="year">Year</label><select id="year"></select></div>
@@ -218,7 +251,7 @@ select:disabled{background:#eef3ef}
 </main>
 <div id="board" class="board-shell" hidden role="dialog" aria-modal="true" aria-label="Vocab activator board">
 <section class="board-stage" id="board-stage" aria-label="Widescreen vocabulary display">
-<div class="board-header"><div class="board-title"><img src="./v-lab-oak.png" alt=""><div><h2>V-Lab &middot; Vocab Activator</h2><div class="board-lesson" id="board-lesson"></div></div></div><div class="board-buttons"><button type="button" id="compare-subjects" class="compare" aria-pressed="false" hidden>Compare subjects</button><button type="button" id="next-shared" class="compare" hidden>Next shared word &rarr;</button><button type="button" id="reveal-all">Reveal all</button><button type="button" id="hide-all">Hide all</button><button type="button" class="exit" id="exit-board">Close &times;</button></div></div>
+<div class="board-header"><div class="board-title"><img src="./v-lab-oak.png" alt=""><div><h2>V-Lab &middot; Vocab Activator</h2><div class="board-lesson" id="board-lesson"></div></div></div><div class="board-buttons"><button type="button" class="board-guide" data-open-guide aria-haspopup="dialog">? Guide</button><button type="button" id="compare-subjects" class="compare" aria-pressed="false" hidden>Compare subjects</button><button type="button" id="next-shared" class="compare" hidden>Next shared word &rarr;</button><button type="button" id="reveal-all">Reveal all</button><button type="button" id="hide-all">Hide all</button><button type="button" class="exit" id="exit-board">Close &times;</button></div></div>
 <div class="teaching-ribbon" id="teaching-ribbon" aria-label="Six steps for explicitly teaching vocabulary">
   <span class="ribbon-lead">Teach the word</span>
   <span title="Say the word and practise pronouncing it."><b>1</b> Say</span>
@@ -231,9 +264,71 @@ select:disabled{background:#eef3ef}
 <p class="board-prompt" id="board-prompt">Your choice: hold up a <strong>colour or number</strong> for the word you can explain. Be ready to say what it means.</p>
 <div class="board-grid" id="board-grid"></div><section class="compare-panel" id="compare-panel" hidden aria-live="polite"><header class="compare-title"><h3 id="compare-word"></h3><span id="compare-count"></span></header><div class="compare-columns" id="compare-columns"></div></section>
 </section></div>
+<!-- Local guide: opens above either the lesson set-up screen or the full-screen board. -->
+<div id="teacher-guide-overlay" class="guide-overlay" hidden>
+  <section id="teacher-guide-dialog" class="guide-dialog" role="dialog" aria-modal="true" aria-labelledby="teacher-guide-title" aria-describedby="teacher-guide-summary" tabindex="-1">
+    <header class="guide-top"><h2 id="teacher-guide-title">Using the Vocab Activator</h2><button type="button" class="guide-close" id="teacher-guide-close">Close &times;</button></header>
+    <div class="guide-content">
+      <p id="teacher-guide-summary" class="guide-standfirst">Give every pupil a choice of the word they feel ready to explain — then use their responses to build understanding.</p>
+      <div class="guide-highlight"><strong>Before the lesson:</strong> Choose the subject, year, topic and lesson, then tick up to six words. Display the board. The six colours and numbers always appear in the same order.</div>
+      <h3 class="guide-subtitle">1. Give pupils a colour or number to choose</h3>
+      <div class="guide-colour-row" aria-label="Card colours and numbers">
+        <span class="guide-colour" style="--choice-bg:#b73535;--choice-ink:#fff"><strong>1</strong>Red</span>
+        <span class="guide-colour" style="--choice-bg:#205ea8;--choice-ink:#fff"><strong>2</strong>Blue</span>
+        <span class="guide-colour" style="--choice-bg:#61666a;--choice-ink:#fff"><strong>3</strong>Grey</span>
+        <span class="guide-colour" style="--choice-bg:#fff;--choice-ink:#162b21"><strong>4</strong>White</span>
+        <span class="guide-colour" style="--choice-bg:#f3ca3a;--choice-ink:#172b1d"><strong>5</strong>Yellow</span>
+        <span class="guide-colour" style="--choice-bg:#23764b;--choice-ink:#fff"><strong>6</strong>Green</span>
+      </div>
+      <p>Give pupils six small coloured cards (red, blue, grey, white, yellow, green), or let them show the <strong>number</strong> instead. The number is always visible, so the activity does not depend on colour recognition.</p>
+      <h3 class="guide-subtitle">2. Run a quick choice-and-explain routine</h3>
+      <ol class="guide-sequence">
+        <li><strong>Think first</strong>Give everyone a few seconds to read the six words. Ask: <em>“Which word could you explain, or use accurately in a sentence?”</em> Consider a brief pair rehearsal.</li>
+        <li><strong>Show your choice</strong>On your signal, pupils raise the matching coloured card or show its number <strong>at the same time</strong>. They choose the word they feel able to tackle.</li>
+        <li><strong>Invite an explanation</strong>Scan the choices and invite one or two pupils for different words. Ask for a meaning in their own words, a subject-specific example or a sentence. Invite other pupils to add or improve it.</li>
+        <li><strong>Reveal and develop</strong>Click the numbered card to reveal its definition and model sentence. Clarify misconceptions. For shared words, show meanings in the other subjects using <strong>Compare subjects</strong>.</li>
+      </ol>
+      <h3 class="guide-subtitle">3. Use the six-step teaching ribbon</h3>
+      <ol class="guide-steps">
+        <li><strong>1 &middot; Say</strong>Pronounce the word; pupils repeat it.</li>
+        <li><strong>2 &middot; Explain</strong>Give a concise, accessible definition.</li>
+        <li><strong>3 &middot; Explore</strong>Connect roots, related words or meanings across subjects.</li>
+        <li><strong>4 &middot; Model</strong>Read and unpack a sentence using the word accurately.</li>
+        <li><strong>5 &middot; Use</strong>Ask pupils to say or write their own example.</li>
+        <li><strong>6 &middot; Revisit</strong>Bring the word back in a later lesson or retrieval task.</li>
+      </ol>
+      <div class="guide-tip"><strong>Good practice:</strong> A raised card shows a pupil's <em>choice and confidence</em>, not proof of mastery. Build in thinking time, invite a range of pupils, and occasionally ask everyone to write an example. The aim is to make participation safer while keeping the thinking demanding.</div>
+      <div class="guide-bottom"><a href="./why-vlab.html?view=teachers" target="_blank" rel="noopener noreferrer">Read the teaching research and six effective uses &nearr;</a><button type="button" class="btn primary" id="teacher-guide-done">Ready to teach</button></div>
+    </div>
+  </section>
+</div>
 <script>
 'use strict';
 const $=id=>document.getElementById(id);
+// Guide can be opened without leaving the board or losing the six selected words.
+let guideReturnFocus=null;
+function openTeacherGuide(trigger){
+  guideReturnFocus=trigger||document.activeElement;
+  $('teacher-guide-overlay').hidden=false;
+  $('teacher-guide-close').focus();
+}
+function closeTeacherGuide(){
+  $('teacher-guide-overlay').hidden=true;
+  if(guideReturnFocus && document.contains(guideReturnFocus)) guideReturnFocus.focus();
+  guideReturnFocus=null;
+}
+document.querySelectorAll('[data-open-guide]').forEach(button=>button.addEventListener('click',()=>openTeacherGuide(button)));
+$('teacher-guide-close').addEventListener('click',closeTeacherGuide);
+$('teacher-guide-done').addEventListener('click',closeTeacherGuide);
+$('teacher-guide-overlay').addEventListener('click',e=>{if(e.target===e.currentTarget)closeTeacherGuide();});
+$('teacher-guide-overlay').addEventListener('keydown',e=>{
+  if(e.key==='Escape'){e.stopPropagation();closeTeacherGuide();return;}
+  if(e.key!=='Tab')return;
+  const focusable=[...$('teacher-guide-dialog').querySelectorAll('button:not([disabled]),a[href]')];
+  const first=focusable[0],last=focusable[focusable.length-1];
+  if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}
+  else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}
+});
 
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const normal=s=>String(s??'').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
@@ -455,7 +550,7 @@ $('display').addEventListener('click',openBoard);
 $('exit-board').addEventListener('click',closeBoard);
 $('reveal-all').addEventListener('click',()=>{$('board-grid').querySelectorAll('[data-flip]').forEach(b=>{b.classList.add('is-flipped');b.setAttribute('aria-pressed','true');});});
 $('hide-all').addEventListener('click',()=>{$('board-grid').querySelectorAll('[data-flip]').forEach(b=>{b.classList.remove('is-flipped');b.setAttribute('aria-pressed','false');});});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('board').hidden)closeBoard();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('teacher-guide-overlay').hidden){closeTeacherGuide();return;}if(e.key==='Escape'&&!$('board').hidden)closeBoard();});
   // New lesson mappings are delivered inside vocabulary.json; keep the original
   // English lesson map as a fallback while the master glossary is being filled.
   // An explicit lesson focus from the master glossary takes precedence.
