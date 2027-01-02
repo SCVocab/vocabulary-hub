@@ -281,6 +281,8 @@
     .study-item {background:#fbfdf9;border-color:var(--border);padding:15px}
     .study-item strong {font-size:19px;color:#204731}
     .study-item p {font-size:17px;line-height:1.55;color:#365543}
+    .cross-subject-note{border-left:4px solid #C18D06;background:#fff6d8;padding:9px 12px;border-radius:0 7px 7px 0;color:#24472d;font-size:17px!important}
+    .cross-subject-note strong{display:inline;font-size:17px;color:#17432e}
     .lesson-link {display:block;font-size:16px;font-weight:700;color:#315b40}
     .lesson-num {font-size:17px;color:#1c5e40}
     .lesson-focus {font-size:18px;color:#234b34}
@@ -452,7 +454,7 @@
   }
   function renderStudy(){
     const sort={Must:0,Should:1,Could:2};
-    $('study-list').innerHTML=[...wordsForSelection()].sort((a,b)=>sort[a.level]-sort[b.level]).map(w=>`<article class="study-item"><strong>${escapeHTML(w.word)} <span class="level-tag">${escapeHTML(w.level)}</span></strong><p>${escapeHTML(w.definition)}</p><p><strong class="lesson-link">Lesson link: ${escapeHTML(w.lesson_links)}</strong></p></article>`).join('')||'<p>No words are available yet for this tier.</p>';
+    $('study-list').innerHTML=[...wordsForSelection()].sort((a,b)=>sort[a.level]-sort[b.level]).map(w=>{const others=Array.isArray(w.other_subject_uses)?w.other_subject_uses:[];const cross=others.length?'<p class="cross-subject-note">'+others.map(o=>'<strong>Also in '+escapeHTML(o.subject)+':</strong> '+escapeHTML(o.definition)+(o.model?'<br><em>'+escapeHTML(o.model)+'</em>':'')).join('<br><br>')+'</p>':'';return `<article class="study-item"><strong>${escapeHTML(w.word)} <span class="level-tag">${escapeHTML(w.level)}</span></strong><p>${escapeHTML(w.definition)}</p>${cross}<p><strong class="lesson-link">Lesson link: ${escapeHTML(w.lesson_links)}</strong></p></article>`;}).join('')||'<p>No words are available yet for this tier.</p>';
     $('word-details').open=false;
   }
   function renderLessonMap(){

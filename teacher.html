@@ -52,6 +52,8 @@ select:disabled{background:#eef3ef}
 #word-options{max-height:640px;overflow-y:auto;overscroll-behavior:contain;padding-right:7px;scrollbar-color:#8fab98 #f1f6f1}
 .word-option{display:flex;gap:12px;align-items:flex-start;cursor:pointer;border:2px solid #d2e0d5;border-radius:12px;padding:12px 13px;min-height:74px;background:#fff}
 .word-option:hover{border-color:#8fae96}
+.word-cross-note{font-size:15px;color:#244d33;padding:6px 9px;background:#fff6d9;border-left:4px solid #b98913;margin-top:6px;line-height:1.4}
+.word-cross-note strong{font-weight:800}
 .word-option:has(input:checked){border-color:#906000;background:#fff6d8}
 .word-option input{flex:0 0 22px;width:22px;height:22px;margin:5px 0 0;accent-color:var(--green)}
 .word-copy{min-width:0;display:block;flex:1}
@@ -95,6 +97,34 @@ select:disabled{background:#eef3ef}
 .board-buttons{display:flex;gap:8px;flex:0 0 auto}
 .board-buttons button{background:#fff;color:#194531;border:2px solid #b6cdbb;border-radius:9px;padding:clamp(5px,.65vw,10px) clamp(6px,.9vw,13px);font-size:clamp(12px,1.15vw,18px);font-weight:700;min-height:40px}
 .board-buttons .exit{background:var(--green);color:#fff;border-color:var(--green)}
+.board-buttons .compare{background:#fff4cc;border-color:#b28a20;color:#26442b}
+.board-buttons .compare[aria-pressed="true"]{background:#e8f1e8;border-color:#184D3B}
+.front-cross{position:absolute;top:clamp(18px,1.5vw,29px);font-size:clamp(11px,.9vw,15px);font-weight:800;color:#614600;background:#fff1c1;border-radius:8px;padding:3px 8px;text-align:center;max-width:92%}
+/* Projector compare: each definition explicitly carries its subject label. */
+.flip-back.cross-view{background:#fffaf0;border-color:#a57913}
+.flip-back .subject-use{display:block;flex:0 0 auto;padding-bottom:clamp(6px,.65vw,12px)}
+.flip-back .subject-use+.subject-use{border-top:3px solid #c7a94d;padding-top:clamp(7px,.7vw,13px)}
+.flip-back .subject-use-other .back-label{color:#674700;font-size:clamp(16px,1.22vw,22px)}
+.flip-back .subject-use-other .back-definition{font-size:clamp(18px,1.45vw,26px);line-height:1.25;color:#1d3224}
+.flip-back .back-context-label{display:block;color:#4a5846;font-size:clamp(14px,1.05vw,19px);font-weight:700;margin-top:6px}
+.flip-back.is-comparing .subject-use .back-definition{font-size:clamp(16px,1.38vw,26px)}
+.flip-back.is-comparing .subject-use .back-example{font-size:clamp(16px,1.35vw,25px);line-height:1.25}
+.flip-back.is-comparing .subject-use{padding-bottom:clamp(5px,.5vw,9px)}
+
+.flip-back.cross-view .back-label{color:#554000}
+/* Side-by-side shared meanings: full board space for large projector text. */
+.compare-panel{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:clamp(12px,1.4vw,23px)}
+.compare-title{display:flex;justify-content:space-between;align-items:baseline;gap:16px}
+.compare-title h3{font:800 clamp(28px,3.3vw,55px)/1.15 Tahoma,Arial,sans-serif;color:#184D3B;margin:0}
+.compare-title span{font-size:clamp(14px,1.2vw,20px);color:#34503c;font-weight:700}
+.compare-columns{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:clamp(14px,1.3vw,24px);min-height:0;flex:1}
+.compare-column{background:#fffef8;border:3px solid #b8cbb8;border-top:12px solid #184D3B;border-radius:16px;padding:clamp(16px,2vw,33px);overflow:auto;min-width:0}
+.compare-column.alt{border-top-color:#d3a327;background:#fffbef}
+.compare-column h4{font:800 clamp(24px,2.2vw,38px)/1.2 Tahoma,Arial,sans-serif;color:#184D3B;margin:0 0 8px}
+.compare-column .compare-topic{font-size:clamp(14px,1.2vw,19px);color:#47634e;margin:0 0 17px}
+.compare-column .compare-lbl{font-size:clamp(15px,1.35vw,22px);color:#4c593d;font-weight:700;margin:12px 0 5px}
+.compare-column .compare-def{font-size:clamp(21px,2.1vw,36px);font-weight:700;line-height:1.23;color:#182d20;margin:0 0 19px}
+.compare-column .compare-example{font-size:clamp(20px,1.8vw,31px);font-weight:700;line-height:1.32;color:#23422f;margin:0}
 .board-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:clamp(9px,1.2vw,20px);min-height:0;flex:1 1 auto}
 .flip-card{min-width:0;min-height:0;position:relative;border:0;background:transparent;padding:0;perspective:1200px;border-radius:16px;display:block}
 .flip-inner{position:absolute;inset:0;transition:transform .5s cubic-bezier(.3,.7,.2,1);transform-style:preserve-3d;display:block}
@@ -118,7 +148,7 @@ select:disabled{background:#eef3ef}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){.flip-inner{transition:none}}
 @media(max-width:950px){.filters{grid-template-columns:1fr 110px;}.filters>div:nth-child(3),.filters>div:nth-child(4){grid-column:1/-1}.workspace{grid-template-columns:1fr}}
-@media(max-width:600px){body{font-size:17px}.wrap{padding:23px 15px}.top-inner{padding:10px 15px;min-height:70px}.brand{font-size:22px}.brand-icon{width:45px;height:45px}.back-link{font-size:14px;padding:9px}.intro h1{font-size:32px}.control-panel,.panel{padding:18px}.filters{grid-template-columns:1fr}.filters>div:nth-child(3),.filters>div:nth-child(4){grid-column:auto}.board-shell{align-items:flex-start}.board-stage{aspect-ratio:auto;width:100%;max-height:none;height:100dvh;border-radius:0}.board-header{flex-wrap:wrap}.board-title{width:100%}.board-lesson{max-width:80vw}.board-grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr))}.flip-face{padding:8px}.front-word{font-size:clamp(17px,4vw,27px)}.back-definition{font-size:clamp(15px,3.3vw,22px)}.back-example{font-size:clamp(15px,3.5vw,23px)}.back-label{font-size:13px}.front-cue{font-size:11px}}
+@media(max-width:600px){.compare-columns{grid-template-columns:1fr}.compare-column{padding:13px}.compare-column .compare-def{font-size:20px}.compare-column .compare-example{font-size:18px}.compare-title{align-items:center}.compare-title h3{font-size:25px}body{font-size:17px}.wrap{padding:23px 15px}.top-inner{padding:10px 15px;min-height:70px}.brand{font-size:22px}.brand-icon{width:45px;height:45px}.back-link{font-size:14px;padding:9px}.intro h1{font-size:32px}.control-panel,.panel{padding:18px}.filters{grid-template-columns:1fr}.filters>div:nth-child(3),.filters>div:nth-child(4){grid-column:auto}.board-shell{align-items:flex-start}.board-stage{aspect-ratio:auto;width:100%;max-height:none;height:100dvh;border-radius:0}.board-header{flex-wrap:wrap}.board-title{width:100%}.board-lesson{max-width:80vw}.board-grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr))}.flip-face{padding:8px}.front-word{font-size:clamp(17px,4vw,27px)}.back-definition{font-size:clamp(15px,3.3vw,22px)}.back-example{font-size:clamp(15px,3.5vw,23px)}.back-label{font-size:13px}.front-cue{font-size:11px}}
 @media print{.top,.wrap{display:none}.board-shell{position:static;background:white}.board-stage{border:0;box-shadow:none}.board-buttons{display:none}}
 </style>
 </head>
@@ -151,8 +181,8 @@ select:disabled{background:#eef3ef}
 </main>
 <div id="board" class="board-shell" hidden role="dialog" aria-modal="true" aria-label="Vocab activator board">
 <section class="board-stage" id="board-stage" aria-label="Widescreen vocabulary display">
-<div class="board-header"><div class="board-title"><img src="./v-lab-oak.png" alt=""><div><h2>V-Lab &middot; Vocab Activator</h2><div class="board-lesson" id="board-lesson"></div></div></div><div class="board-buttons"><button type="button" id="reveal-all">Reveal all</button><button type="button" id="hide-all">Hide all</button><button type="button" class="exit" id="exit-board">Close &times;</button></div></div>
-<div class="board-grid" id="board-grid"></div>
+<div class="board-header"><div class="board-title"><img src="./v-lab-oak.png" alt=""><div><h2>V-Lab &middot; Vocab Activator</h2><div class="board-lesson" id="board-lesson"></div></div></div><div class="board-buttons"><button type="button" id="compare-subjects" class="compare" aria-pressed="false" hidden>Compare subjects</button><button type="button" id="next-shared" class="compare" hidden>Next shared word &rarr;</button><button type="button" id="reveal-all">Reveal all</button><button type="button" id="hide-all">Hide all</button><button type="button" class="exit" id="exit-board">Close &times;</button></div></div>
+<div class="board-grid" id="board-grid"></div><section class="compare-panel" id="compare-panel" hidden aria-live="polite"><header class="compare-title"><h3 id="compare-word"></h3><span id="compare-count"></span></header><div class="compare-columns" id="compare-columns"></div></section>
 </section></div>
 <script>
 'use strict';
@@ -232,7 +262,7 @@ function eligibleWords(){
 function wordById(id){return eligibleWords().find(w=>String(w.id)===String(id));}
 function renderChoices(){
   const list=eligibleWords(),core=list.filter(w=>w._score>0),other=list.filter(w=>!w._score);
-  const draw=(ws)=>`<div class="word-list">${ws.map(w=>`<label class="word-option"><input type="checkbox" data-word-id="${esc(w.id)}" ${state.selected.has(String(w.id))?'checked':''}><span class="word-copy"><span class="word-title">${esc(w.word)}<span class="tier ${w._custom?'custom':''}">${w._custom?'Added by you':'Tier '+esc(w.tier||'?')}</span></span><span class="word-def">${esc(w.definition)}</span></span></label>`).join('')}</div>`;
+  const draw=(ws)=>`<div class="word-list">${ws.map(w=>{const other=Array.isArray(w.other_subject_uses)?w.other_subject_uses:[];const note=other.length?'<div class="word-cross-note"><strong>Also in '+esc(other.map(o=>o.subject).join(' / '))+':</strong> '+esc(other[0].definition)+'</div>':'';return `<label class="word-option"><input type="checkbox" data-word-id="${esc(w.id)}" ${state.selected.has(String(w.id))?'checked':''}><span class="word-copy"><span class="word-title">${esc(w.word)}<span class="tier ${w._custom?'custom':''}">${w._custom?'Added by you':'Tier '+esc(w.tier||'?')}</span></span><span class="word-def">${esc(w.definition)}</span>${note}</span></label>`;}).join('')}</div>`;
   let html='';
   if(core.length)html+='<div class="list-group"><h3 class="list-heading">Suggested for this lesson</h3>'+draw(core)+'</div>';
   if(other.length)html+='<div class="list-group"><h3 class="list-heading">Other approved words from this topic</h3>'+draw(other)+'</div>';
@@ -279,14 +309,77 @@ $('add-form').addEventListener('submit',e=>{
   note(state.selected.has(item.id)?'Added and selected. This word is only available during this session.':'Added to the lesson list. Untick another word to select it.');
   $('custom-word').focus();
 });
+// Shared words can have genuinely different subject meanings. Never overwrite one
+// subject's definition with another: keep both visible and clearly attributed.
+// Shared words can have genuinely different meanings in different subjects.
+let activeBoardWords=[],compareMode=false,compareWordIndex=0;
+function findCrossSubjectLinks(words){
+  const groups=new Map();
+  for(const w of words){const key=normal(w.word);if(!key)continue;if(!groups.has(key))groups.set(key,[]);groups.get(key).push(w);}
+  for(const w of words){
+    const existing=Array.isArray(w.other_subject_uses)?w.other_subject_uses:[];
+    const discovered=(groups.get(normal(w.word))||[]).filter(other=>normal(other.subject)!==normal(w.subject)).map(other=>({subject:other.subject,definition:other.definition,model:other.model||other.correct||'',year:other.year,topic:other.topic}));
+    const unique=new Map();
+    for(const other of [...existing,...discovered]){
+      if(!other.subject||!other.definition||normal(other.subject)===normal(w.subject))continue;
+      const key=normal(other.subject);
+      if(!unique.has(key))unique.set(key,other);
+    }
+    w.other_subject_uses=[...unique.values()];
+  }
+}
+function subjectContent(subject,definition,model,alternate,showExample){
+  return '<span class="subject-use'+(alternate?' subject-use-other':'')+'"><span class="back-label">'+(alternate?'Also in ':'Meaning in ')+esc(subject)+'</span>'+
+    '<span class="back-definition">'+esc(definition||'No definition provided.')+'</span>'+
+    (showExample&&model?'<span class="back-context-label">In context · '+esc(subject)+'</span><span class="back-example">'+esc(model)+'</span>':'')+'</span>';
+}
+function sharedBoardWords(){return activeBoardWords.filter(w=>Array.isArray(w.other_subject_uses)&&w.other_subject_uses.length);}
+function renderComparePanel(){
+  const matches=sharedBoardWords();
+  if(!matches.length)return;
+  const w=matches[compareWordIndex%matches.length];
+  $('compare-word').textContent=w.word;
+  $('compare-count').textContent=matches.length>1?'Shared word '+(compareWordIndex%matches.length+1)+' of '+matches.length:'Cross-curricular vocabulary';
+  const versions=[{subject:w.subject,year:w.year,topic:w.topic,definition:w.definition,model:w.model||w.correct||''},...(w.other_subject_uses||[])];
+  $('compare-columns').innerHTML=versions.map((v,i)=>`<section class="compare-column ${i?'alt':''}"><h4>${esc(v.subject)}</h4><p class="compare-topic">${v.year?'Year '+esc(v.year):''}${v.topic?' · '+esc(v.topic):''}</p><p class="compare-lbl">Meaning</p><p class="compare-def">${esc(v.definition)}</p>${v.model?`<p class="compare-lbl">In context</p><p class="compare-example">${esc(v.model)}</p>`:''}</section>`).join('');
+  $('next-shared').hidden=matches.length<2||!compareMode;
+  $('compare-panel').scrollTop=0;
+}
+function changeBoardMeaning(){
+  const button=$('compare-subjects');
+  const hasCross=sharedBoardWords().length>0;
+  button.hidden=!hasCross;
+  button.setAttribute('aria-pressed',String(compareMode));
+  button.textContent=compareMode?'Return to six-word board':'Compare subjects';
+  $('board-grid').hidden=compareMode;
+  $('compare-panel').hidden=!compareMode;
+  $('reveal-all').hidden=compareMode;
+  $('hide-all').hidden=compareMode;
+  $('next-shared').hidden=!compareMode||sharedBoardWords().length<2;
+  $('board-grid').querySelectorAll('[data-flip]').forEach((card,i)=>{
+    const w=activeBoardWords[i],other=Array.isArray(w.other_subject_uses)?w.other_subject_uses:[];
+    const back=card.querySelector('.flip-back');
+    // The standard flipped card shows the current lesson's definition and
+    // the other subjects' definitions, each explicitly named.
+    let html=subjectContent(w.subject,w.definition,w.model||w.correct,false,true);
+    for(const linked of other)html+=subjectContent(linked.subject,linked.definition,linked.model||'',true,false);
+    back.innerHTML=html;
+    back.classList.toggle('cross-view',other.length>0);
+    back.scrollTop=0;
+  });
+  if(compareMode)renderComparePanel();
+}
+$('compare-subjects').addEventListener('click',()=>{compareMode=!compareMode;compareWordIndex=0;changeBoardMeaning();});
+$('next-shared').addEventListener('click',()=>{compareWordIndex++;renderComparePanel();});
 function openBoard(){
   const words=[...state.selected].map(wordById).filter(Boolean).slice(0,6);
   if(!words.length){note('Choose at least one word first.');return;}
   const row=currentLesson();
   $('board-lesson').textContent=state.subject+' · Year '+state.year+' · '+state.topic+(row?' · Lesson '+row['Lesson(s)']:'');
-  const cards=words.map((w,i)=>`<button type="button" class="flip-card" data-flip="${i}" aria-pressed="false" aria-label="${esc(w.word)}. Reveal meaning and example."><span class="flip-inner"><span class="flip-face flip-front"><span class="front-word">${esc(w.word)}</span><span class="front-cue">Select to reveal &rarr;</span></span><span class="flip-face flip-back"><span><span class="back-label">Meaning</span><span class="back-definition">${esc(w.definition)}</span></span><span><span class="back-label">In context</span><span class="back-example">${esc(w.model||w.correct||'No example supplied.')}</span></span></span></span></button>`);
+  const cards=words.map((w,i)=>{const other=Array.isArray(w.other_subject_uses)?w.other_subject_uses:[];return `<button type="button" class="flip-card" data-flip="${i}" aria-pressed="false" aria-label="${esc(w.word)}. Reveal meaning and example."><span class="flip-inner"><span class="flip-face flip-front">${other.length?'<span class="front-cross">Also in '+esc([...new Set(other.map(o=>o.subject))].join(' / '))+'</span>':''}<span class="front-word">${esc(w.word)}</span><span class="front-cue">Select to reveal &rarr;</span></span><span class="flip-face flip-back"><span><span class="back-label">Meaning in ${esc(w.subject)}</span><span class="back-definition">${esc(w.definition)}</span></span><span><span class="back-label">In context</span><span class="back-example">${esc(w.model||w.correct||'No example supplied.')}</span></span></span></span></button>`;});
   while(cards.length<6)cards.push('<div class="blank-card" aria-hidden="true"><img src="./v-lab-oak.png" alt=""></div>');
   $('board-grid').innerHTML=cards.join('');
+  activeBoardWords=words;compareMode=false;compareWordIndex=0;changeBoardMeaning();
   $('board').hidden=false;document.body.style.overflow='hidden';
   $('board-grid').querySelectorAll('[data-flip]').forEach(btn=>btn.addEventListener('click',()=>{
     btn.classList.toggle('is-flipped');const active=btn.classList.contains('is-flipped');btn.setAttribute('aria-pressed',String(active));btn.setAttribute('aria-label',(active?'Hide meaning for ':'Reveal meaning for ')+words[Number(btn.dataset.flip)].word);
@@ -322,6 +415,7 @@ async function init(){
     if(!wordResponse.ok)throw new Error('The approved vocabulary could not be loaded.');
     const wordData=await wordResponse.json();
     WORDS=(Array.isArray(wordData.words)?wordData.words:[]).map(w=>({...w,subject:String(w.subject||'English')}));
+    findCrossSubjectLinks(WORDS);
     const newLessons=(Array.isArray(wordData.sow)?wordData.sow:[]).map(r=>({...r,Subject:String(r.Subject||'English')}));
     let originalLessons=[];
     if(lessonResponse.ok){const map=await lessonResponse.json();originalLessons=(Array.isArray(map.sow)?map.sow:[]).map(r=>({...r,Subject:String(r.Subject||'English')}));}
